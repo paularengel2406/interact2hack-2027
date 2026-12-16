@@ -7,7 +7,7 @@ El proyecto presenta el evento, sus retos, premios y actividades, con el objetiv
 - **Fecha:** 19, 20 y 21 de febrero de 2027.
 - **Lugar:** Campus Cumbayá, Universidad San Francisco de Quito.
 - **Modalidad:** presencial, con 32 horas de desarrollo.
-- **Sitio web:** pendiente de publicación.
+- **Sitio web:** [paularengel2406.github.io/interact2hack-2027](https://paularengel2406.github.io/interact2hack-2027/)
 
 ## Integrantes
 
