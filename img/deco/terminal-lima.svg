@@ -1,0 +1,14 @@
+<svg width="120" height="96" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Sticker «>_» (símbolo de terminal). Mismas capas que codigo-lima.svg y punto-y-coma.svg:
+     silueta verde oscuro con trazo negro (desplazada para dar grosor), borde blanco, cuerpo lima y brillo. -->
+<g id="Deco/Terminal" stroke-linecap="round" stroke-linejoin="round">
+<g id="Contorno">
+<path d="M22 20L54 46L22 72M66 72H98" stroke="black" stroke-width="33"/>
+<path d="M26 25L58 51L26 77M70 77H102" stroke="black" stroke-width="33"/>
+</g>
+<path id="Grosor" d="M26 25L58 51L26 77M70 77H102" stroke="#1A3008" stroke-width="30"/>
+<path id="Borde blanco" d="M22 20L54 46L22 72M66 72H98" stroke="#FEFFFE" stroke-width="30"/>
+<path id="Lima" d="M22 20L54 46L22 72M66 72H98" stroke="#66FF01" stroke-width="16"/>
+<path id="Brillo" d="M24.5 17.6L41 31M68 68.2H84" stroke="#9BFF1B" stroke-width="4.5"/>
+</g>
+</svg>

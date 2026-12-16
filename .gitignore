@@ -1,0 +1,37 @@
+# Interact2Hack 2027 · qué no va al repositorio
+#
+# Esta carpeta solo contiene lo que el sitio necesita: index.html, interact.css, img/, README.md y .gitignore.
+# Los originales (ZIP y bancos fotográficos, PSD, AI, PDF, hojas de contacto, fotos descartadas),
+# la documentación del proceso y los respaldos se conservan fuera de esta carpeta.
+# Estas reglas evitan que se cuelen por error. Antes de cada commit, revisar «git status».
+
+# Originales pesados y archivos de trabajo
+*.zip
+*.psd
+*.ai
+*.pdf
+*.tif
+*.tiff
+*.heic
+*.mov
+*.mp4
+
+# Respaldos, borradores y temporales
+*.bak
+*.orig
+*.tmp
+*.temp
+*.antes*
+~$*
+.~lock.*
+
+# Herramientas locales
+.playwright-mcp/
+.impeccable/
+node_modules/
+.vscode/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

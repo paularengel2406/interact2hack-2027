@@ -1,0 +1,3665 @@
+/* =========================================================
+   INTERACT2HACK 2027 · «Hackea el sistema»
+   Estilos del sitio según el brandboard «Señal Neón»:
+   fondo negro, morado como color de identidad y lima solo
+   para datos clave o elementos activos.
+   Tipografías: Big Shoulders Display (titulares) y Sora (textos).
+   Usamos solo propiedades de CSS que funcionan en todos los
+   navegadores actuales (Baseline Widely available).
+   ========================================================= */
+
+/* ---------- 1. Variables de diseño (tokens) ----------
+   Guardamos colores, fuentes y medidas en variables para usarlos igual
+   en toda la página y poder cambiarlos en un solo lugar. */
+
+:root {
+  /* Colores oficiales del brandboard */
+  --i2h-black: #050307;
+  --i2h-ink: #0b0612;
+  --i2h-purple: #a46cfb;
+  --i2h-purple-deep: #5b2bb5;
+  --i2h-lime: #5cf000;
+  --i2h-white: #ffffff;
+
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Sora", system-ui, sans-serif;
+
+  /* Medidas de la retícula del brandboard: 12 columnas y un ancho máximo de 1200 px.
+     --margen es el espacio libre a los lados de la pantalla. */
+  --max: 1200px;
+  --margen: 16px;
+  --alto-header: 64px;
+
+  /* Duración de las transiciones (0,2 s, como pide el brandboard), con una curva
+     que empieza rápido y frena suave, sin rebotes. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --t-ui: 0.2s var(--ease-out);
+}
+
+/* Colores de la página. El brief y el brandboard piden fondo negro, así que la página
+   solo tiene modo oscuro (sin selector de tema). También se usan en las zonas que
+   siempre son oscuras: cabecera, pase y pie. */
+:root,
+[data-theme="dark"],
+.zona-oscura {
+  --fondo: var(--i2h-black);
+  --superficie: var(--i2h-ink);
+  --texto: var(--i2h-white);
+  --texto-suave: rgba(255, 255, 255, 0.84);
+  --texto-tenue: rgba(255, 255, 255, 0.7);
+  --texto-tachado: rgba(255, 255, 255, 0.55);
+  --linea: rgba(255, 255, 255, 0.24);   /* bordes de botones y tarjetas */
+  --separador: rgba(255, 255, 255, 0.14); /* líneas separadoras finas, como pide el brandboard */
+  --linea-chip: rgba(255, 255, 255, 0.14);
+  --hueco: rgba(255, 255, 255, 0.32);
+  --acento: var(--i2h-purple);
+  --dato: var(--i2h-lime);
+  --foco: var(--i2h-lime);
+  --reticula: rgba(255, 255, 255, 0.025);
+  color-scheme: dark;
+}
+
+/* ---------- 2. Base ----------
+   Reglas generales que se aplican a toda la página. */
+
+/* box-sizing: border-box incluye el padding y el borde dentro del ancho de cada elemento,
+   así las medidas son más fáciles de controlar. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Quitamos los márgenes que el navegador pone por defecto para partir de cero. */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* El atributo hidden siempre oculta, aunque el elemento tenga otro display en su clase
+   (por ejemplo el chip de cierre, que es inline-block). */
+[hidden] {
+  display: none !important;
+}
+
+/* Desplazamiento suave al usar los enlaces del menú. scroll-padding-top deja espacio
+   para que la cabecera fija no tape el título de cada sección. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--alto-header) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--i2h-purple-deep) var(--i2h-black);
+}
+
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Clase que agrega el JavaScript al abrir el menú móvil: evita que la página
+   se desplace por detrás del menú. */
+body.sin-scroll {
+  overflow: hidden;
+}
+
+/* Las imágenes nunca superan el ancho de su contenedor; así no generan
+   scroll horizontal en celular. */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+mark {
+  background: rgba(164, 108, 251, 0.32);
+  color: inherit;
+  padding-inline: 0.04em;
+}
+
+/* Color del texto seleccionado con la paleta del brandboard */
+::selection {
+  background: var(--i2h-purple);
+  color: var(--i2h-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+/* Mantiene juntos en un renglón los rangos de fechas como «5–20» */
+.sin-corte {
+  white-space: nowrap;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 200;
+  padding: 12px 16px;
+  background: var(--i2h-purple);
+  color: var(--i2h-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.saltar:focus {
+  top: 12px;
+}
+
+/* Contenedor central: limita el ancho a 1200 px y deja márgenes a los lados.
+   container-type permite que algunos textos midan su tamaño según el ancho de este
+   contenedor (unidad cqi) en lugar del ancho de la pantalla. */
+.contenedor {
+  container-type: inline-size;
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--margen));
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.solo-escritorio {
+  display: none;
+}
+
+/* ---------- 3. Tipografía (tamaños del brandboard en escritorio/celular: Display 120/64, H1 72/44, H2 48/32, H3 32/24) ---------- */
+
+.titulo-display {
+  font-size: clamp(64px, 10cqi, 120px);
+  line-height: 0.88;
+}
+
+/* «CRONOGRAMA» es la palabra más larga: en celulares angostos reducimos su tamaño
+   para que no se salga de la pantalla. */
+@media (max-width: 767px) {
+  .cronograma-encabezado .titulo-display {
+    font-size: clamp(52px, 17.5cqi, 64px);
+  }
+}
+
+.titulo-h1 {
+  font-size: clamp(44px, 6cqi, 72px);
+}
+
+.titulo-h2 {
+  font-size: clamp(32px, 4cqi, 48px);
+  line-height: 0.95;
+}
+
+.kicker {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.kicker--blanco {
+  color: var(--texto);
+}
+
+.kicker--tinta {
+  color: var(--i2h-ink);
+}
+
+.texto-grande {
+  font-size: clamp(18px, 2cqi, 24px);
+  line-height: 1.45;
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+}
+
+.chip {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 2px solid var(--linea-chip);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.chip--tinta {
+  border-color: var(--i2h-ink);
+  color: var(--i2h-ink);
+}
+
+/* Estilo de los avisos que indican contenido provisional */
+.aviso {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto-tenue);
+}
+
+.aviso::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--acento);
+  transform: translateY(-1px);
+}
+
+/* ---------- 4. Botones (brandboard: esquinas rectas; el principal es morado y el secundario solo tiene contorno) ---------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 24px;
+  border: 2px solid var(--i2h-purple);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui), transform 160ms var(--ease-out);
+}
+
+.boton--primario {
+  background: var(--i2h-purple);
+  color: var(--i2h-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boton--primario:hover {
+    background: var(--i2h-lime);
+    border-color: var(--i2h-lime);
+  }
+}
+
+.boton--secundario {
+  background: transparent;
+  color: var(--texto);
+}
+
+/* Todos los botones cambian a lima al pasar el cursor o al tocarlos,
+   para mostrar que se pueden usar. */
+@media (hover: hover) and (pointer: fine) {
+  .boton--secundario:hover {
+    background: var(--i2h-lime);
+    border-color: var(--i2h-lime);
+    color: var(--i2h-ink);
+  }
+}
+
+.boton--tinta {
+  background: var(--i2h-ink);
+  border-color: var(--i2h-ink);
+  color: var(--i2h-white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boton--tinta:hover {
+    background: var(--i2h-lime);
+    border-color: var(--i2h-lime);
+    color: var(--i2h-ink);
+  }
+}
+
+.boton--tinta[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.boton--ancho {
+  width: 100%;
+}
+
+.boton-icono {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--linea);
+  color: var(--texto);
+  transition: background-color var(--t-ui), border-color var(--t-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boton-icono:hover {
+    border-color: var(--i2h-lime);
+  }
+}
+
+.boton-icono svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+}
+
+.boton-cuadrado {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--texto);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--texto);
+  transition: background-color var(--t-ui), color var(--t-ui), transform 160ms var(--ease-out);
+}
+
+/* Lima: el color que el brandboard usa para los elementos activos */
+@media (hover: hover) and (pointer: fine) {
+  .boton-cuadrado:hover {
+    background: var(--i2h-lime);
+    border-color: var(--i2h-lime);
+    color: var(--i2h-ink);
+  }
+}
+
+.grupo-botones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Al presionar, el botón se hace un poco más pequeño y se pone lima. El color
+   cambia al instante para que también se note un toque rápido, y vuelve suave al soltar. */
+.boton:active,
+.boton-cuadrado:active,
+.boton-icono:active {
+  background: var(--i2h-lime);
+  border-color: var(--i2h-lime);
+  color: var(--i2h-ink);
+}
+
+.boton:active {
+  transform: scale(0.97);
+  transition-duration: 0s, 0s, 0s, 160ms;
+}
+
+.boton-cuadrado:active {
+  transform: scale(0.97);
+  transition-duration: 0s, 0s, 160ms;
+}
+
+.boton-icono:active {
+  transition-duration: 0s;
+}
+
+/* Usamos el mismo lima en todo lo que se puede tocar: fases del cronograma,
+   cajas «+» de retos y preguntas, y el botón de play de los videos. */
+.fase:active {
+  border-color: var(--i2h-lime);
+  background: var(--i2h-lime);
+  transition-duration: 0s;
+}
+
+.fase:active,
+.fase:active * {
+  color: var(--i2h-ink);
+}
+
+.fase:active::before {
+  background: var(--i2h-ink);
+}
+
+summary:active .caja-signo,
+details[open] > summary:active .caja-signo {
+  border-color: var(--i2h-lime);
+  background: var(--i2h-lime);
+  transition-duration: 0s;
+}
+
+summary:active .caja-signo::before,
+summary:active .caja-signo::after,
+details[open] > summary:active .caja-signo::before,
+details[open] > summary:active .caja-signo::after {
+  background: var(--i2h-ink);
+}
+
+.video-boton:active svg {
+  color: var(--i2h-lime);
+  transition-duration: 0s;
+}
+
+/* Caja «+» / «−» que indica si un reto o una pregunta está abierto o cerrado */
+.caja-signo {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--linea);
+  transition: background-color var(--t-ui), border-color var(--t-ui);
+}
+
+.caja-signo::before,
+.caja-signo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 2.4px;
+  background: var(--texto);
+  transform: translate(-50%, -50%);
+}
+
+.caja-signo::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform var(--t-ui);
+}
+
+details[open] > summary .caja-signo {
+  background: var(--i2h-lime);
+  border-color: var(--i2h-lime);
+}
+
+details[open] > summary .caja-signo::before,
+details[open] > summary .caja-signo::after {
+  background: var(--i2h-ink);
+}
+
+details[open] > summary .caja-signo::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  summary:hover .caja-signo {
+    border-color: var(--i2h-lime);
+  }
+}
+
+/* Recuadro que ocupa el lugar de un logo o una imagen que todavía no tenemos */
+.hueco-logo {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  padding: 16px;
+  border: 1.5px dashed var(--hueco);
+  font-size: 13px;
+  color: var(--texto-tenue);
+  text-align: center;
+}
+
+/* Fotos oficiales con el degradado morado del brandboard */
+.marco-foto {
+  position: relative;
+  overflow: hidden;
+  background: var(--i2h-ink);
+}
+
+.marco-foto > img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* El brandboard pide fotos con menos color y un poco más de contraste. Ese ajuste ya
+   viene aplicado en los archivos WebP; aquí solo ponemos encima el degradado morado
+   con mix-blend-mode: multiply. */
+.marco-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(91, 43, 181, 0.5), rgba(5, 3, 7, 0.7));
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.enlace-subrayado {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .enlace-subrayado:hover {
+    color: var(--dato);
+  }
+}
+
+.enlace-icono {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlace-icono svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .enlace-icono:hover {
+    color: var(--dato);
+  }
+}
+
+/* ---------- 5. Caminito «Modo edición» ----------
+   El cursor del hero baja junto con el scroll: tacha y selecciona palabras, escribe
+   en el pase y al final se convierte en el cursor de texto de «EMPIEZA». Lo crea el
+   JavaScript. Es solo decorativo: aria-hidden lo oculta a los lectores de pantalla y
+   pointer-events: none evita que tape los botones y enlaces. */
+
+.tramo {
+  position: relative;
+}
+
+.cruce {
+  display: none;
+}
+
+.caminito {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: hidden; /* overflow: hidden evita que el cursor cree scroll horizontal */
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cam-cursor,
+.cam-fantasma {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  height: auto;
+  opacity: 0;
+  transform-origin: 0 0; /* la flecha se encoge desde su punta, como un clic real */
+  will-change: transform, opacity;
+}
+
+.caminito-quieto .cam-cursor,
+.caminito-quieto .cam-fantasma {
+  display: none;
+}
+
+/* El cursor que baja aparece en el mismo lugar que el del hero, para que no se note el cambio */
+.caminito-listo .cursor-deco {
+  visibility: hidden;
+}
+
+/* El contenedor mueve el cursor por la página; la flecha de adentro hace el «clic» */
+.cam-cursor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 0 0;
+}
+
+/* Selección con tiradores en las esquinas, igual a la del titular del hero */
+.cam-seleccion {
+  position: absolute;
+  border: 1px solid var(--i2h-purple);
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.32s var(--ease-out), opacity 0.2s var(--ease-out);
+}
+
+.cam-seleccion.visible {
+  opacity: 1;
+  clip-path: inset(-6px -6px -6px -6px);
+}
+
+.cam-seleccion i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -4px 0 0 -4px;
+  background: var(--i2h-white);
+  border: 1px solid var(--i2h-purple);
+}
+
+.cam-seleccion i:nth-of-type(1) { left: 0; top: 0; }
+.cam-seleccion i:nth-of-type(2) { left: 100%; top: 0; }
+.cam-seleccion i:nth-of-type(3) { left: 0; top: 100%; }
+.cam-seleccion i:nth-of-type(4) { left: 100%; top: 100%; }
+
+.cam-seleccion--tinta {
+  border-color: var(--i2h-ink);
+}
+
+.cam-seleccion--tinta i {
+  background: var(--i2h-purple);
+  border-color: var(--i2h-ink);
+}
+
+/* ---------- Escenas de Nooby que activa el cursor ----------
+   Los tamaños están en em: así cada Nooby crece o se achica junto con
+   el número o el título donde está. */
+
+/* Noche de código: Nooby programa sentado sobre el «0» del 20 */
+.nooby-codigo {
+  position: absolute;
+  left: 0.45em;
+  bottom: calc(100% - 0.14em);
+  width: 0.62em;
+  aspect-ratio: 541 / 640;
+  pointer-events: none;
+}
+
+.dia-numero--lleno {
+  position: relative;
+}
+
+.nooby-codigo img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+}
+
+.nooby-codigo .nooby-codigo-b,
+.nooby-codigo .nooby-codigo-ojos {
+  opacity: 0;
+}
+
+/* Imágenes de los ojos que se ponen encima para el parpadeo
+   (posiciones medidas sobre la ilustración original de 1029 × 1217 px) */
+.nooby-codigo .nooby-codigo-ojos {
+  left: 33.625%;
+  top: 34.182%;
+  width: 45.967%;
+}
+
+.nooby-codigo [data-ver] {
+  opacity: 1;
+}
+
+/* Fuego: usamos una copia de la ilustración con una máscara que solo deja ver las llamas.
+   Así podemos agrandar el fuego sin deformar a Nooby. */
+.nooby--llamas-brillo {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  transform-origin: 50% 88%;
+  filter: saturate(1.25) brightness(1.12);
+  -webkit-mask-image: radial-gradient(closest-side at 50% 60%, transparent 58%, #000 80%);
+  mask-image: radial-gradient(closest-side at 50% 60%, transparent 58%, #000 80%);
+}
+
+/* La copia está dentro del mismo día del cronograma. Le quitamos el área de grilla y el
+   margen para que el JavaScript pueda colocarla justo encima del Nooby original. */
+.nooby--llamas.nooby--llamas-brillo {
+  grid-area: auto;
+  margin: 0;
+}
+
+.chispas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.chispas i {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 5px;
+  height: 5px;
+  background: #ffd24a; /* el mismo amarillo de las llamas de la ilustración oficial */
+  opacity: 0;
+}
+
+.chispas i:nth-child(3n) {
+  background: var(--i2h-lime);
+  width: 4px;
+  height: 4px;
+}
+
+/* Los 5 retos: Nooby investiga el título con su lupa */
+.retos-encabezado {
+  position: relative;
+}
+
+.nooby--retos {
+  position: absolute;
+  top: 0.04em;
+  left: 2.5em;
+  width: 1.5em;
+  height: auto;
+  font-size: clamp(64px, 14cqi, 170px); /* mismo tamaño de letra que «LOS 5 RETOS» */
+  transform: scaleX(-1); /* lo volteamos para que mire hacia el título */
+  pointer-events: none;
+}
+
+.caminito-on .nooby--retos:not(.mira) {
+  transform: none;
+}
+
+/* Ediciones: Nooby con su álbum en el espacio libre junto al «7» del 247 */
+.cifra-foto {
+  position: relative;
+}
+
+.nooby--album {
+  position: absolute;
+  right: -0.02em;
+  bottom: 0;
+  width: 0.21em;
+  height: auto;
+  pointer-events: none;
+}
+
+/* En tablet y escritorio cambian los tamaños de los números de los días y del título
+   de retos, así que ajustamos también a Nooby. */
+@media (min-width: 768px) {
+  .nooby-codigo {
+    left: 0.58em;
+    width: 0.4em;
+  }
+
+  .nooby--retos {
+    left: 2.36em;
+    width: 0.95em;
+  }
+}
+
+/* Tachado y resaltado que se dibujan a medida que pasa el cursor */
+.caminito-on .tachado {
+  text-decoration-line: none;
+}
+
+.caminito-on .tachado-texto {
+  background-image: linear-gradient(var(--i2h-purple), var(--i2h-purple));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: var(--trazo, 100%) clamp(4px, 0.13em, 10px);
+}
+
+.caminito-on .definicion-titulo mark {
+  background-color: transparent;
+  background-image: linear-gradient(rgba(164, 108, 251, 0.32), rgba(164, 108, 251, 0.32));
+  background-repeat: no-repeat;
+  background-size: var(--trazo, 100%) 100%;
+}
+
+/* Cursor de texto que parpadea en «Tu nombre» del pase y al final de «EMPIEZA» */
+.cam-caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.74em;
+  margin-left: 0.08em;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.caminito-on .footer-empieza .cursor-texto {
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.cam-caret.visible,
+.caminito-on .footer-empieza .cursor-texto.visible {
+  opacity: 1;
+}
+
+/* ---------- 6. Cabecera ---------- */
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--alto-header);
+  padding-inline: var(--margen);
+  background-color: rgba(5, 3, 7, 0.96);
+  color: var(--texto);
+}
+
+/* Regla decorativa con marcas de columnas debajo de la cabecera */
+.header::after {
+  content: "";
+  position: absolute;
+  left: var(--margen);
+  right: var(--margen);
+  bottom: 0;
+  height: 8px;
+  max-width: var(--max);
+  margin-inline: auto;
+  border-bottom: 1px solid var(--separador);
+  background-image:
+    repeating-linear-gradient(to right, var(--linea) 0 1px, transparent 1px 100px),
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 10px);
+  background-size: 100% 8px, 100% 4px;
+  background-position: left bottom, left bottom;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.logo {
+  flex: none;
+  display: block;
+  padding-block: 8px;
+}
+
+.logo img {
+  width: 96px;
+  height: auto;
+}
+
+.header-acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-boton {
+  min-height: 44px;
+  padding: 10px 14px;
+}
+
+.menu-barras {
+  display: grid;
+  gap: 5px;
+}
+
+.menu-barras span {
+  display: block;
+  width: 20px;
+  height: 2.4px;
+  background: currentColor;
+  transition: transform var(--t-ui), opacity var(--t-ui);
+}
+
+.abierto .menu-boton {
+  background: var(--i2h-lime);
+  border-color: var(--i2h-lime);
+  color: var(--i2h-ink);
+}
+
+.abierto .menu-barras span:nth-child(1) {
+  transform: translateY(7.4px) rotate(45deg);
+}
+
+.abierto .menu-barras span:nth-child(2) {
+  opacity: 0;
+}
+
+.abierto .menu-barras span:nth-child(3) {
+  transform: translateY(-7.4px) rotate(-45deg);
+}
+
+/* Menú móvil: se abre a pantalla completa como un índice */
+.nav-panel {
+  position: fixed;
+  inset: var(--alto-header) 0 0 0;
+  display: none;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px var(--margen) 32px;
+  overflow-y: auto;
+  background: var(--i2h-black);
+}
+
+.abierto .nav-panel {
+  display: flex;
+}
+
+.nav-indice {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--i2h-purple);
+}
+
+.nav-lista {
+  border-bottom: 1px solid var(--separador);
+}
+
+.nav-lista a {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  border-top: 1px solid var(--separador);
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav-lista li:first-child a {
+  border-top: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-lista a:hover {
+    color: var(--i2h-lime);
+  }
+}
+
+.nav-movil-extra {
+  display: grid;
+  gap: 16px;
+}
+
+.nav-movil-extra p {
+  font-size: 14px;
+  color: var(--texto-tenue);
+}
+
+/* ---------- 7. Hero ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--alto-header);
+}
+
+/* Retícula decorativa del fondo con las columnas del diseño (4 en celular, 12 en escritorio) */
+.reticula {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--reticula) 0 calc((100% - 3 * 16px) / 4),
+    transparent calc((100% - 3 * 16px) / 4) calc((100% - 3 * 16px) / 4 + 16px)
+  );
+  background-clip: content-box;
+  padding-inline: var(--margen);
+  max-width: calc(var(--max) + 2 * var(--margen));
+  margin-inline: auto;
+}
+
+.hero .contenedor {
+  position: relative;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.regla-columnas {
+  display: none;
+}
+
+.hero-meta {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.hero-marca {
+  position: relative;
+}
+
+.hero-titulo {
+  line-height: 0.82;
+}
+
+.hero-linea {
+  display: block;
+  position: relative;
+  white-space: nowrap;
+}
+
+.hero-linea--1 {
+  font-size: 35cqi;
+}
+
+.hero-el {
+  display: block;
+}
+
+.hero-linea--2 {
+  font-size: 30.9cqi;
+  margin-top: 0.02em;
+}
+
+/* «SISTEMA»: letras con contorno y la parte seleccionada rellena de morado */
+.sistema {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 0.008em var(--texto);
+}
+
+.sistema-relleno {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  color: var(--i2h-purple);
+  -webkit-text-stroke: 0.008em var(--texto);
+  clip-path: inset(0 calc(100% - 1.873em) 0 0);
+}
+
+/* Selección con tiradores, como en un editor de diseño */
+.seleccion {
+  position: absolute;
+  left: -0.011em;
+  top: 0.0485em;
+  width: 1.895em;
+  height: 0.72em;
+  border: 2px solid var(--i2h-purple);
+  pointer-events: none;
+}
+
+.seleccion i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -6px 0 0 -6px;
+  background: var(--i2h-white);
+  border: 2px solid var(--i2h-purple);
+}
+
+.seleccion i:nth-of-type(1) { left: 0; top: 0; }
+.seleccion i:nth-of-type(2) { left: 50%; top: 0; }
+.seleccion i:nth-of-type(3) { left: 100%; top: 0; }
+.seleccion i:nth-of-type(4) { left: 0; top: 50%; }
+.seleccion i:nth-of-type(5) { left: 100%; top: 50%; }
+.seleccion i:nth-of-type(6) { left: 0; top: 100%; }
+.seleccion i:nth-of-type(7) { left: 50%; top: 100%; }
+.seleccion i:nth-of-type(8) { left: 100%; top: 100%; }
+
+.seleccion-etiqueta {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  padding: 3px 8px;
+  background: var(--i2h-purple);
+  color: var(--i2h-ink);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.cursor-deco {
+  position: absolute;
+  left: 1.78em;
+  top: 0.612em;
+  width: 0.283em;
+  height: auto;
+  pointer-events: none;
+}
+
+.nooby--hero {
+  position: absolute;
+  left: 52cqi;
+  top: 17cqi;
+  width: 34cqi;
+  height: auto;
+  pointer-events: none;
+}
+
+.hero-pie {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--separador);
+}
+
+.hero-fecha-grande {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.hero-fecha-grande span {
+  white-space: nowrap;
+}
+
+.hero-lugar {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.hero-propuesta p {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* Cuenta regresiva */
+.cuenta {
+  padding: 16px;
+  border: 1px solid var(--linea);
+  background: var(--superficie);
+  container-type: inline-size; /* container-type deja que los números crezcan según el ancho de la tarjeta */
+}
+
+.cuenta-titulo {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+
+.cuenta-numeros {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px; /* los 3 espacios de 10 px entre números se restan al calcular su tamaño */
+  margin-top: 12px;
+}
+
+.cuenta-numeros[hidden] {
+  display: none;
+}
+
+.cuenta-numeros p {
+  display: grid;
+}
+
+.cuenta-numeros span {
+  font-family: var(--font-display);
+  font-size: min(66px, calc((100cqi - 30px) / 4.2));
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cuenta-numeros small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-tenue);
+}
+
+.cuenta-nota {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dato);
+}
+
+/* ---------- 8. Estructura común de las secciones ---------- */
+
+.seccion {
+  padding-block: 0 56px;
+}
+
+.seccion > .contenedor {
+  padding-top: 32px;
+}
+
+/* ---------- 9. Qué es ---------- */
+
+.definicion-titulo {
+  margin-top: 16px; /* espacio entre la etiqueta pequeña (kicker) y el título, según el brandboard */
+  font-size: clamp(32px, 8cqi, 96px);
+}
+
+/* Tachamos con text-decoration porque así la línea cruza todos los renglones
+   cuando el texto se divide en varias líneas en celular. */
+.tachado {
+  display: block;
+  color: var(--texto-tachado);
+  font-size: 0.82em;
+  text-decoration-line: line-through;
+  text-decoration-color: var(--i2h-purple);
+  text-decoration-thickness: clamp(4px, 0.13em, 10px);
+}
+
+.definicion-afirmacion {
+  display: block;
+  margin-top: 0.12em;
+}
+
+/* El título tiene tres partes: la frase tachada (grande y gris, a la izquierda),
+   la frase del medio (más pequeña, a la derecha) y el cierre «SOLUCIONES REALES.»
+   (la más grande, a la izquierda). */
+.definicion-titulo .tachado {
+  font-size: clamp(34px, 11.4cqi, 72px);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.definicion-titulo .definicion-afirmacion {
+  margin-top: 0.55em;
+}
+
+.definicion-puente {
+  display: block;
+  width: fit-content;
+  max-width: min(78%, 11em);
+  margin-left: auto;
+  font-size: clamp(26px, 8.4cqi, 52px);
+  line-height: 0.98;
+  text-align: right;
+  text-wrap: balance;
+}
+
+.definicion-remate {
+  display: block;
+  margin-top: 0.14em;
+  font-size: clamp(50px, 17.5cqi, 132px);
+  line-height: 0.9;
+}
+
+.definicion-contenido {
+  display: grid;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.definicion-foto {
+  align-self: start;
+  aspect-ratio: 4 / 5;
+  max-width: 384px;
+  overflow: visible;
+}
+
+.definicion-foto img {
+  position: relative;
+  object-position: 52% 40%; /* Ajustamos el encuadre de la foto 25-069 para que se vean bien las personas */
+}
+
+.definicion-foto::after {
+  z-index: 1;
+}
+
+.definicion-foto .codigo-deco {
+  position: absolute;
+  z-index: 2;
+  right: -4px;
+  bottom: -9%;
+  width: 40%;
+  height: auto;
+}
+
+.definicion-texto {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.lista-numerada {
+  margin-top: 24px;
+  border-top: 1px solid var(--separador);
+}
+
+.lista-numerada li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  min-height: 72px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--separador);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lista-numerada span {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--acento);
+}
+
+/* ---------- 10. Cómo funciona ---------- */
+
+.dias {
+  display: grid;
+  margin-top: 32px;
+  border-top: 1px solid var(--separador);
+}
+
+.dia {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  column-gap: 16px;
+  align-items: start;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--separador);
+}
+
+/* En celular, Nooby programando sobresale unos 57 px por encima del «20» y Nooby con llamas
+   se sienta encima del «21»; este margen evita que choquen con el día anterior. */
+@media (max-width: 767px) {
+  .dia:has([data-nooby-codigo]),
+  .dia--cierre {
+    padding-top: 64px;
+  }
+}
+
+.dia-numero {
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 0.82;
+}
+
+.dia-numero--contorno {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--texto);
+}
+
+.dia-numero--lleno {
+  color: var(--i2h-purple);
+}
+
+.dia-nombre {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+}
+
+.dia p:last-child {
+  color: var(--texto-suave);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* Domingo en celular: Nooby con llamas se sienta encima del «21», igual que Nooby programando
+   sobre el «20». Así el párrafo del domingo usa todo el ancho de su columna. */
+.nooby--llamas {
+  position: absolute;
+  left: 12px;
+  top: 4px;
+  width: 52px;
+  height: auto;
+  pointer-events: none;
+}
+
+.llave-horas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 24px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.llave-horas::before,
+.llave-horas::after {
+  content: "";
+  flex: 1;
+  height: 8px;
+  border-bottom: 1.5px solid var(--texto-tenue);
+}
+
+.llave-horas::before {
+  border-left: 1.5px solid var(--texto-tenue);
+}
+
+.llave-horas::after {
+  border-right: 1.5px solid var(--texto-tenue);
+}
+
+/* ---------- 11. Retos ---------- */
+
+.retos-encabezado {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.retos-intro {
+  display: grid;
+  gap: 16px;
+}
+
+.retos-encabezado .titulo-display {
+  font-size: clamp(64px, 14cqi, 170px);
+  line-height: 0.82;
+}
+
+.retos-cabecera {
+  display: none;
+}
+
+.retos-tabla {
+  border-top: 1px solid var(--separador);
+}
+
+.reto {
+  position: relative;
+  border-bottom: 1px solid var(--separador);
+  transition: background-color var(--t-ui);
+}
+
+.reto[open] {
+  background: var(--superficie);
+}
+
+.reto[open]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--i2h-purple);
+}
+
+.reto summary {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  grid-template-areas:
+    "num cat accion"
+    "num nombre accion"
+    "num empresa accion";
+  column-gap: 16px;
+  align-items: start;
+  padding: 16px 0 16px 12px;
+}
+
+.reto-num {
+  grid-area: num;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--texto-tenue);
+}
+
+.reto[open] .reto-num {
+  color: var(--acento);
+}
+
+.reto-categoria {
+  grid-area: cat;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.reto-nombre {
+  grid-area: nombre;
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.reto-empresa {
+  grid-area: empresa;
+  font-size: 14px;
+  color: var(--texto-tenue);
+}
+
+.reto-accion {
+  grid-area: accion;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reto-accion-texto {
+  display: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.reto-detalle {
+  display: grid;
+  gap: 16px;
+  padding: 0 16px 24px 72px;
+  color: var(--texto-suave);
+  font-size: 16px;
+}
+
+.reto-premio {
+  color: var(--acento);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.reto-detalle .hueco-logo {
+  max-width: 240px;
+}
+
+/* ---------- 12. Premios (diseño editorial: jugamos con tamaños, contrastes y líneas en lugar de usar tarjetas iguales) ---------- */
+
+.premios-rejilla {
+  display: grid;
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.beneficio-num {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--texto-tenue);
+}
+
+.premios-titulo {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(76px, 25cqi, 184px);
+  font-weight: 900;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.premios-titulo span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--texto);
+}
+
+.premio-cinco {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  max-width: 560px;
+}
+
+.premio-cinco strong {
+  font-family: var(--font-display);
+  font-size: clamp(96px, 28cqi, 168px);
+  font-weight: 900;
+  line-height: 0.8;
+  color: var(--dato);
+}
+
+.premio-cinco span {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+.beneficios {
+  display: grid;
+  list-style: none;
+  border-top: 1px solid var(--separador);
+}
+
+.beneficio {
+  display: grid;
+  gap: 4px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--separador);
+}
+
+.beneficio-titulo {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 16cqi, 96px);
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.beneficio--contorno .beneficio-titulo {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--texto);
+}
+
+.beneficio p {
+  margin-top: 8px;
+  color: var(--texto-suave);
+}
+
+.colegio {
+  display: grid;
+  gap: 20px;
+}
+
+.colegio-foto {
+  aspect-ratio: 3 / 2;
+}
+
+.colegio-texto {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+
+.colegio-titulo {
+  margin-top: 4px; /* más los 12 px del gap, quedan 16 px entre la etiqueta y el título */
+  font-family: var(--font-display);
+  font-size: clamp(40px, 11cqi, 72px);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.aviso--faq {
+  margin-top: 32px;
+  font-size: 14px;
+}
+
+.premios .aviso {
+  margin-top: 40px;
+}
+
+/* Retos, premios y cronograma: limitamos el ancho de los párrafos a unos 66 caracteres
+   por línea en escritorio, para que se lean con comodidad. */
+.reto-detalle p,
+.premios .aviso,
+.cronograma .aviso {
+  max-width: 33em;
+}
+
+@media (min-width: 768px) {
+  .premios-rejilla {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 48px;
+    row-gap: 64px;
+    align-items: end;
+  }
+
+  .premios-titulo {
+    font-size: clamp(96px, 15cqi, 184px);
+  }
+
+  .premio-cinco strong {
+    font-size: clamp(120px, 14cqi, 176px);
+  }
+
+  .beneficio-titulo {
+    font-size: clamp(56px, 7.4cqi, 96px);
+  }
+
+  .colegio {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: center;
+    padding-top: 40px;
+    border-top: 1px solid var(--separador);
+  }
+
+  .colegio-titulo {
+    font-size: clamp(48px, 6.2cqi, 80px);
+  }
+}
+
+/* ---------- 13. Inscripción y precios (el único bloque morado de la página) ---------- */
+
+.inscripcion {
+  --foco: var(--i2h-ink);
+  background: var(--i2h-purple);
+  color: var(--i2h-ink);
+  padding-block: 48px 56px;
+  /* overflow: clip recorta lo que sobresale del pase inclinado sin crear una barra de desplazamiento */
+  overflow-x: clip;
+}
+
+.inscripcion-rejilla {
+  display: grid;
+  grid-template-areas:
+    "titulo"
+    "precios"
+    "nota"
+    "pase"
+    "pie";
+}
+
+.inscripcion-titulo {
+  grid-area: titulo;
+  margin-bottom: 20px;
+}
+
+.precios {
+  grid-area: precios;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+}
+
+.precio {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.precio + .precio {
+  padding-left: 16px;
+  border-left: 1.5px solid var(--i2h-ink);
+}
+
+.precio-valor {
+  font-family: var(--font-display);
+  font-size: clamp(96px, 40cqi, 260px);
+  font-weight: 900;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.precio-valor span {
+  display: block;
+  font-size: 0.34em;
+  line-height: 1;
+}
+
+.precio--contorno .precio-valor {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--i2h-ink);
+}
+
+.precio-tipo {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.inscripcion-nota {
+  grid-area: nota;
+  margin-top: 20px;
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.pase {
+  grid-area: pase;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-top: 40px;
+  padding-top: 56px;
+}
+
+/* Cinta del pase: cuelga desde arriba, como una credencial */
+/* La cinta está dentro de la tarjeta: nace en el centro del agujero y gira junto con ella */
+.pase-cinta {
+  position: absolute;
+  bottom: calc(100% - 24px); /* termina en el centro del agujero (top 18 + 12/2) */
+  left: 50%;
+  width: 28px;
+  height: 80px; /* llega al borde superior del pase (padding-top 56 + 24) */
+  background: var(--i2h-ink);
+  transform: translateX(-50%);
+}
+
+.pase-tarjeta {
+  position: relative;
+  width: min(100%, 360px);
+  padding: 52px 28px 32px;
+  background: var(--i2h-ink);
+  color: var(--texto);
+  transform: rotate(4deg); /* sin sombra: el brandboard solo usa sombras en menús y ventanas emergentes */
+}
+
+.pase-ranura {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  width: 56px;
+  height: 12px;
+  background: var(--i2h-purple);
+  transform: translateX(-50%);
+}
+
+.pase-logo {
+  width: 144px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.pase-tipo {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+
+.pase-nombre {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.pase-equipo {
+  margin-top: 4px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--separador);
+  font-size: 15px;
+  color: var(--texto-tenue);
+}
+
+.pase-fecha {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pase-lugar {
+  font-size: 15px;
+  color: var(--texto-tenue);
+}
+
+/* Nooby y el botón forman un conjunto: Nooby, de pie encima, señala el botón.
+   En celular y tablet tiene su propio espacio sobre el botón, para no tapar el pase ni las fechas. */
+.pie-cta {
+  position: relative;
+  display: grid;
+  padding-top: 118px;
+}
+
+.pase-nooby {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: 88px;
+  height: auto;
+  transform-origin: 50% 100%; /* al señalar, se inclina desde los pies */
+  pointer-events: none;
+}
+
+.inscripcion-pie {
+  grid-area: pie;
+  display: grid;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1.5px solid var(--i2h-ink);
+}
+
+.inscripcion-fechas {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* PROVISIONAL: aviso de que el enlace de inscripción todavía no existe */
+.inscripcion-aviso {
+  margin-top: 8px;
+  max-width: 36ch;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.inscripcion-pie .boton {
+  width: 100%;
+}
+
+.inscripcion-pie .chip {
+  justify-self: start;
+}
+
+@media (min-width: 768px) {
+  .inscripcion {
+    padding-block: 64px 72px;
+  }
+
+  .inscripcion-rejilla {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      "titulo pase"
+      "precios pase"
+      "nota pase"
+      "pie pie";
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 40px;
+  }
+
+  .precio-valor {
+    font-size: clamp(120px, 17cqi, 216px);
+  }
+
+  .precio + .precio {
+    padding-left: 28px;
+  }
+
+  .precio-tipo {
+    font-size: 17px;
+  }
+
+  .pase {
+    margin-top: 0;
+    padding-top: 72px;
+    align-self: start;
+  }
+
+  .pase-cinta {
+    height: 96px; /* alto de la cinta: padding-top 72 + 24 */
+  }
+
+  .pase-tarjeta {
+    width: min(100%, 400px);
+    padding: 60px 32px 36px;
+  }
+
+  .pase-nombre {
+    font-size: clamp(56px, 6cqi, 72px);
+  }
+
+  .pase-fecha {
+    font-size: clamp(40px, 4.2cqi, 52px);
+  }
+
+  .inscripcion-pie {
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    column-gap: 32px;
+  }
+
+  .inscripcion-pie .boton {
+    width: auto;
+    min-width: 280px;
+  }
+}
+
+/* Escritorio: Nooby se para sobre la línea inferior, entre los precios y el pase,
+   y señala el botón hacia abajo (con 24 px de espacio entre sus pies y el botón). */
+@media (min-width: 1024px) {
+  .pie-cta {
+    padding-top: 0;
+  }
+
+  .pase-nooby {
+    top: auto;
+    bottom: calc(100% + 24px);
+    left: -44px;
+    width: 104px;
+  }
+}
+
+/* Tablet: el texto, el botón y la fecha de cierre no caben en una fila,
+   así que la fecha pasa debajo del botón. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inscripcion-pie {
+    grid-template-columns: 1fr auto;
+    row-gap: 16px;
+  }
+
+  .inscripcion-pie .chip {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+/* ---------- 14. Cronograma ---------- */
+
+.cronograma-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px 16px; /* 24 px entre el título y el aviso cuando el aviso baja, igual que en Aliados */
+}
+
+/* Nooby revisa su mapa sobre la regla de fechas. En celular no hay espacio junto
+   al título, así que lo ocultamos. */
+.nooby--mapa {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .cronograma-encabezado {
+    position: relative;
+  }
+
+  .nooby--mapa {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: -28px;
+    width: clamp(104px, 12cqi, 148px);
+    height: auto;
+    transform: scaleX(-1); /* lo volteamos para que mire hacia las fases */
+    transform-origin: 50% 100%;
+    pointer-events: none;
+  }
+}
+
+/* Desde 1024 px el aviso va al lado del título y dejamos una columna libre para Nooby */
+@media (min-width: 1024px) {
+  .cronograma-encabezado {
+    padding-right: 168px;
+  }
+}
+
+/* Regla de fechas de 59 días (1 de enero a 28 de febrero). Febrero empieza
+   en el día 31, por eso usamos 31/59 del ancho. */
+.regla-fechas {
+  position: relative;
+  height: 92px;
+  margin-top: 32px;
+}
+
+.regla-mes {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.regla-mes--feb {
+  left: calc(31 / 59 * 100%);
+}
+
+.regla-marcas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24px;
+  height: 22px;
+  border-bottom: 1px solid var(--texto-tenue);
+  background-image:
+    linear-gradient(to right, transparent calc(31 / 59 * 100%), var(--texto-tenue) calc(31 / 59 * 100%) calc(31 / 59 * 100% + 2px), transparent calc(31 / 59 * 100% + 2px)),
+    repeating-linear-gradient(to right, var(--texto-tenue) 0 1px, transparent 1px calc(100% / 59 * 7)),
+    repeating-linear-gradient(to right, var(--linea) 0 1px, transparent 1px calc(100% / 59));
+  background-size: 100% 100%, 100% 12px, 100% 6px;
+  background-position: 0 0, 0 100%, 0 100%;
+  background-repeat: no-repeat;
+}
+
+.tramo-fase {
+  position: absolute;
+  top: 52px;
+  height: 8px;
+}
+
+.tramo-fase--1 { left: calc(4 / 59 * 100%); width: calc(16 / 59 * 100%); background: var(--i2h-purple); }
+.tramo-fase--2 { left: calc(20 / 59 * 100% + 2px); width: calc(29 / 59 * 100% - 2px); background: var(--hueco); }
+.tramo-fase--3 { left: calc(49 / 59 * 100%); width: calc(3 / 59 * 100%); background: var(--texto); }
+
+.marca-fase {
+  position: absolute;
+  top: 66px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border: 1.5px solid var(--texto-tenue);
+  background: var(--fondo);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.marca-fase--1 { left: calc(4 / 59 * 100%); background: var(--texto); color: var(--fondo); }
+.marca-fase--2 { left: calc(20 / 59 * 100%); }
+.marca-fase--3 { left: calc(49 / 59 * 100%); }
+.marca-fase--4 { left: calc(52 / 59 * 100%); top: 66px; margin-left: 13px; }
+
+.fases-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* En pantallas de menos de 360 px (o con mucho zoom) las cuatro fases no caben en dos columnas */
+@media (max-width: 359px) {
+  .fases-lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fase {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  grid-template-areas:
+    "num nombre"
+    ". fecha"
+    ". estado";
+  align-content: start;
+  column-gap: 8px;
+  row-gap: 6px;
+  min-height: 104px;
+  padding: 16px 12px;
+  border: 1px solid var(--linea);
+  text-align: left;
+  transition: border-color var(--t-ui), background-color var(--t-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fase:hover {
+    border-color: var(--i2h-lime);
+  }
+}
+
+.fase[aria-selected="true"] {
+  border: 2px solid var(--texto);
+  background: var(--superficie);
+}
+
+.fase[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: -2px;
+  height: 4px;
+  background: var(--i2h-purple);
+}
+
+.fase-num {
+  grid-area: num;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--acento);
+  padding-top: 4px;
+}
+
+.fase-nombre {
+  grid-area: nombre;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.fase-fecha {
+  grid-area: fecha;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.fase-estado {
+  grid-area: estado;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dato);
+}
+
+.fase-estado:empty {
+  display: none;
+}
+
+.fase-estado::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.fase-panel {
+  position: relative;
+  margin-top: 8px;
+  padding: 24px 20px;
+  border: 2px solid var(--texto);
+  background: var(--superficie);
+}
+
+.fase-panel + .fase-panel {
+  margin-top: 8px;
+}
+
+.fase-panel h3 {
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 12px;
+  padding-right: 48px;
+}
+
+.fase-panel p {
+  max-width: 33em; /* unos 66 caracteres por línea, para que el texto se lea cómodo */
+  color: var(--texto-suave);
+}
+
+/* Sticker «>_»: ocupa el espacio que deja libre el padding-right del título */
+.punto-deco {
+  position: absolute;
+  right: 16px;
+  top: 18px;
+  width: 44px;
+  height: auto;
+}
+
+/* ---------- 15. Ediciones anteriores ---------- */
+
+.impacto {
+  display: grid;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.cifra-mayor {
+  display: grid;
+  justify-items: start;
+}
+
+/* El 247 lleva una foto dentro de los números, pero sigue siendo texto real:
+   los lectores de pantalla lo leen y se puede seleccionar. */
+.cifra-foto {
+  font-family: var(--font-display);
+  font-size: clamp(200px, 68cqi, 460px);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  color: var(--dato);
+}
+
+/* La foto 25-021 se ve dentro de los números gracias a background-clip: text.
+   Para que la página cargue más rápido, la foto se pide solo cuando el 247 se acerca
+   a la pantalla (el JavaScript agrega la clase .foto-lista). El ajuste de color ya viene
+   en el WebP y el degradado morado va como primera capa. No usamos filter porque
+   también apagaría los colores del Nooby del álbum. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .cifra-foto.foto-lista {
+    background-image:
+      linear-gradient(180deg, rgba(91, 43, 181, 0.5), rgba(5, 3, 7, 0.7)),
+      image-set(url("img/fotos/247/25-021-grado-800.webp") 1x,
+                url("img/fotos/247/25-021-grado-1200.webp") 1.5x,
+                url("img/fotos/247/25-021-grado-1600.webp") 2x,
+                url("img/fotos/247/25-021-grado-1954.webp") 3x);
+    background-size: 100% 100%, 200% auto;
+    background-position: 0 0, 46% 62%;
+    background-repeat: no-repeat;
+    background-blend-mode: multiply, normal;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (min-width: 768px) {
+    .cifra-foto.foto-lista {
+      background-image:
+        linear-gradient(180deg, rgba(91, 43, 181, 0.5), rgba(5, 3, 7, 0.7)),
+        image-set(url("img/fotos/247/25-021-grado-1200.webp") 1x,
+                  url("img/fotos/247/25-021-grado-1600.webp") 1.5x,
+                  url("img/fotos/247/25-021-grado-1954.webp") 2x);
+    }
+  }
+}
+
+.cifra-etiqueta {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cifra-mayor small,
+.cifra small {
+  font-size: 14px;
+  color: var(--texto-tenue);
+}
+
+/* Nota pequeña: la foto del 247 es de 2025, aunque la cifra corresponde a 2026 */
+.cifra-mayor .cifra-credito {
+  margin-top: 4px;
+  font-size: 13px; /* tamaño de texto pequeño del brandboard */
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  list-style: none;
+  border-top: 1px solid var(--separador);
+}
+
+.cifra {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 16px 8px 0 0;
+}
+
+.cifra + .cifra {
+  padding-left: 12px;
+  border-left: 1px solid var(--separador);
+}
+
+.cifra strong {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 17cqi, 120px);
+  font-weight: 900;
+  line-height: 0.85;
+}
+
+.cifra--contorno strong {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--texto);
+}
+
+.cifra span {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.cifras-fuente {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+/* En tablet se mantiene la composición del celular: el 247 grande arriba y las tres cifras
+   en fila debajo. Con dos columnas, el 247 quedaba pequeño y con un hueco encima. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cifras-fuente {
+    max-width: 40em; /* unos 70 caracteres por renglón */
+  }
+}
+
+@media (min-width: 1024px) {
+  .impacto {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      "mayor cifras"
+      "mayor fuente";
+    column-gap: 48px;
+    row-gap: 24px;
+    align-items: end;
+  }
+
+  .cifra-mayor { grid-area: mayor; }
+  .cifras { grid-area: cifras; }
+  .cifras-fuente { grid-area: fuente; }
+
+  .cifra-foto {
+    font-size: clamp(240px, 37cqi, 460px);
+  }
+
+  .cifras {
+    grid-template-columns: none;
+    border-top: 0;
+  }
+
+  .cifra,
+  .cifra + .cifra {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 20px;
+    align-items: end;
+    padding: 16px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--separador);
+  }
+
+  .cifra strong {
+    grid-row: span 2;
+    font-size: clamp(80px, 9cqi, 112px);
+  }
+}
+
+.galeria {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* Usamos flexbox para poner las fotos en fila y deslizarlas de lado. scroll-snap hace
+   que cada foto se detenga alineada. Ocultamos la barra porque usamos flechas. */
+.carrusel-pista {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carrusel-pista::-webkit-scrollbar {
+  display: none;
+}
+
+.carrusel-foto {
+  flex: 0 0 100%;
+  aspect-ratio: 33 / 20;
+  scroll-snap-align: start;
+}
+
+.carrusel-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 20px;
+}
+
+.carrusel-estado {
+  flex: 1 1 160px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.carrusel-puntos {
+  display: flex;
+  gap: 6px;
+}
+
+.carrusel-puntos i {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--texto-tenue);
+}
+
+.carrusel-puntos i.activo {
+  background: var(--texto);
+  border-color: var(--texto);
+}
+
+.videos {
+  display: grid;
+  gap: 8px;
+}
+
+.video {
+  position: relative;
+  aspect-ratio: 12 / 7;
+  overflow: hidden;
+  background: var(--i2h-ink);
+  color: var(--i2h-white);
+}
+
+.video > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Excepción al brandboard: las portadas de los videos no llevan el degradado morado,
+   porque la capa oscura del reproductor ya cumple esa función. */
+.video-portada--2025 {
+  object-position: 62% 40%; /* Ajustamos el encuadre de la foto 25-020 */
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-boton {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: start;
+  padding: 20px;
+  background: rgba(11, 6, 18, 0.62);
+  color: var(--i2h-white);
+  text-align: left;
+  transition: background-color var(--t-ui);
+}
+
+/* La capa oscura no se aclara al pasar el cursor, para que el subtítulo mantenga buen
+   contraste (WCAG AA). El cambio se nota en el botón de play, que se pone lima. */
+
+.video-boton svg {
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  transition: color var(--t-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .video-boton:hover svg {
+    color: var(--i2h-lime);
+  }
+}
+
+.video-titulo {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.video-texto {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.enlace-youtube {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-tenue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .enlace-youtube:hover {
+    color: var(--texto);
+  }
+}
+
+/* ---------- 16. Aliados ---------- */
+
+.aliados-titulo {
+  font-size: 32.6cqi;
+  line-height: 0.82;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--texto);
+  margin-top: 8px;
+  /* Con un interlineado tan cerrado las letras se salen un poco por debajo de su caja:
+     este margen separa el título del aviso que va debajo (crece con el título) */
+  margin-bottom: max(24px, 4cqi);
+}
+
+.niveles {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.nivel {
+  display: grid;
+  gap: 12px;
+}
+
+.nivel dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+
+.nivel dd {
+  display: grid;
+  gap: 12px;
+}
+
+/* Logos de las empresas que presentan, sin recuadros ni bordes. Cada logo mantiene su
+   proporción; a los más anchos les damos menos altura para que los cuatro se vean
+   del mismo tamaño (alto ≈ 66 / √proporción). Los logos empiezan en el borde izquierdo
+   de su columna, alineados con el texto «Presentado por». */
+.nivel--presenta dd {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.logo-aliado {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  min-height: 72px;
+  padding: 8px 0;
+  --escala: 1;
+}
+
+.logo-aliado img {
+  display: block;
+  width: auto;
+  height: auto; /* con max-width y max-height el navegador achica el logo sin deformarlo */
+  max-width: 100%;
+  max-height: calc(var(--alto) * var(--escala));
+}
+
+.logo-aliado--ntt { --alto: 30px; }
+.logo-aliado--supabase { --alto: 29px; }
+.logo-aliado--cursor { --alto: 33px; }
+.logo-aliado--grok { --alto: 41px; }
+
+@media (min-width: 560px) {
+  .logo-aliado {
+    min-height: 96px;
+    --escala: 1.12;
+  }
+}
+
+/* Escritorio: los cuatro logos en una fila, uno detrás de otro con la misma separación
+   (en vez de centrarlos en cuatro columnas iguales, que los empujaba hacia la derecha). */
+@media (min-width: 1024px) {
+  .nivel--presenta dd {
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    column-gap: clamp(32px, 4vw, 72px);
+  }
+}
+
+/* Entre 1024 y 1179 px la fila tiene menos espacio: los logos crecen un poco menos para que entren completos */
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .nivel--presenta .logo-aliado { --escala: 1.1; }
+}
+
+/* ---------- 17. Preguntas frecuentes ---------- */
+
+.preguntas-rejilla {
+  display: grid;
+  gap: 32px;
+}
+
+.preguntas-intro {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  justify-items: start;
+}
+
+.signos {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: -32px;
+}
+
+.signos span {
+  font-family: var(--font-display);
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--i2h-purple);
+}
+
+.nooby--faq {
+  width: 75px;
+  height: auto;
+  transform: scaleX(-1); /* lo volteamos para que mire hacia los signos ¿? */
+  transform-origin: 50% 100%;
+  margin-bottom: 40px;
+}
+
+.preguntas-intro .titulo-h2 {
+  position: relative;
+  line-height: 1.04; /* es el único título de dos renglones junto a los signos ¿?; con 0,95 los renglones se tocaban */
+}
+
+.grupo-titulo {
+  margin-top: 32px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--separador);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  color: var(--texto-tenue);
+}
+
+.grupo-titulo:first-child {
+  margin-top: 0;
+}
+
+.pregunta {
+  border-bottom: 1px solid var(--separador);
+}
+
+.pregunta summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  padding-block: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pregunta p {
+  max-width: 62ch;
+  padding: 0 60px 24px 0;
+  color: var(--texto-suave);
+  font-size: 16px;
+}
+
+/* ---------- 18. Pie de página ---------- */
+
+.footer {
+  background: var(--fondo);
+  color: var(--texto);
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+/* Espacios del pie en múltiplos de 4, como pide el brandboard: 48 px entre grupos
+   y 12 px entre cada título y su contenido. */
+.footer-rejilla {
+  display: grid;
+  gap: 48px;
+  padding-block: 48px;
+}
+
+.footer-datos {
+  display: grid;
+  gap: 48px;
+  align-content: start;
+}
+
+.footer-logo {
+  display: inline-block;
+  justify-self: start;
+  padding-block: 4px; /* área táctil de al menos 44 px, para tocar el enlace fácilmente con el dedo */
+}
+
+.footer-logo img {
+  width: 119px; /* 36 px de alto (1,3 veces los logos institucionales de 28 px); el brandboard pide un ancho mínimo de 96 px */
+  height: auto;
+}
+
+.footer-bloque {
+  display: grid;
+  align-content: start; /* si la celda es más alta que su contenido, el título y su contenido se mantienen juntos arriba */
+  gap: 12px;
+  justify-items: start;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+
+/* El nombre y el correo quedan cerca (4–8 px), pero el enlace mantiene su área táctil de 44 px */
+.footer-bloque .footer-correo {
+  margin-top: -24px;
+}
+
+/* El teléfono va justo debajo del correo: sus áreas táctiles de 44 px se tocan sin encimarse */
+.footer-bloque .footer-telefono {
+  margin-top: -12px;
+}
+
+.footer-bloque .boton {
+  margin-top: 12px;
+}
+
+.footer-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 24px;
+}
+
+.footer-columnas .enlace-icono,
+.footer-columnas .enlace-subrayado {
+  color: var(--texto);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* El título «Organizan» respeta el espacio de protección que piden los logos (unos 16 px) */
+.footer-organizan {
+  gap: 16px;
+}
+
+/* Los dos logos organizadores siempre van uno al lado del otro. Si no caben a 28 px
+   de alto, se achican juntos y en proporción, así mantienen la misma altura. */
+.logos-organizan {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-self: stretch;
+  gap: 24px; /* más que el espacio de protección de los logos (unos 16 px) */
+  max-width: 340px;
+  opacity: 0.9;
+}
+
+.logos-organizan img {
+  min-width: 0;
+  height: auto;
+}
+
+.logos-organizan img:first-child {
+  flex: 0 1 168px; /* logo de 780 × 130 px reducido a 28 px de alto */
+}
+
+.logos-organizan img:last-child {
+  flex: 0 1 131px; /* logo de 673 × 144 px reducido a 28 px de alto */
+}
+
+.footer-legal {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  padding-top: 24px;
+  border-top: 1px solid var(--separador);
+  font-size: 13px;
+  color: var(--texto-tenue);
+}
+
+/* En móvil la frase va primero; en tablet y escritorio vuelve a la derecha */
+.footer-cierre {
+  position: relative;
+  order: -1;
+  padding-top: 40px;
+}
+
+.footer-regla {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10px;
+  border-bottom: 1px solid var(--separador);
+  background-image: repeating-linear-gradient(to right, var(--linea) 0 1px, transparent 1px 10px);
+  background-size: 100% 5px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+}
+
+.footer-frase {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: 34cqi;
+  font-weight: 900;
+  line-height: 0.82;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+}
+
+.footer-empieza {
+  position: relative;
+  white-space: nowrap;
+  font-size: 0.85em;
+  color: var(--i2h-purple);
+}
+
+.cursor-texto {
+  display: inline-block;
+  width: 0.14em;
+  height: 0.62em;
+  margin-left: 0.08em;
+  background: var(--texto);
+  vertical-align: baseline;
+}
+
+/* «Volver arriba»: en celular va al final de la página; desde tablet aparece
+   debajo de «Esto apenas empieza». */
+.footer-arriba--escritorio {
+  display: none;
+}
+
+.nooby--footer {
+  position: absolute;
+  right: 0;
+  top: 8px;
+  width: 31cqi;
+  max-width: 220px;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+
+
+/* =========================================================
+   19. Celular grande (432 px y más)
+   ========================================================= */
+
+@media (min-width: 420px) {
+  :root {
+    --margen: 20px;
+  }
+
+  .logo img {
+    width: 112px;
+  }
+
+  .grupo-botones {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .grupo-botones .boton {
+    flex: 1 1 160px;
+  }
+
+  /* Dos columnas solo si cada una mide al menos 176 px; así «@cocoausfq» nunca se corta
+     (a 768 px vuelven a ir una debajo de la otra). */
+  .footer-columnas {
+    grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+  }
+}
+
+/* =========================================================
+   20. Tablet (768 px y más)
+   Adaptamos la distribución de las columnas para pantallas medianas.
+   ========================================================= */
+
+@media (min-width: 768px) {
+  :root {
+    --margen: 32px;
+    --alto-header: 80px;
+  }
+
+  .kicker {
+    font-size: 14px;
+  }
+
+  .logo img {
+    width: 120px;
+  }
+
+  /* Espacio extra entre algunas secciones */
+  .cruce {
+    display: block;
+    height: 72px;
+  }
+
+  /* Hero */
+  .reticula {
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--reticula) 0 calc((100% - 7 * 24px) / 8),
+      transparent calc((100% - 7 * 24px) / 8) calc((100% - 7 * 24px) / 8 + 24px)
+    );
+  }
+
+  .hero-linea--1 {
+    font-size: 25.8cqi;
+  }
+
+  .hero-el {
+    display: inline;
+  }
+
+  .nooby--hero {
+    left: 82cqi;
+    top: -9cqi;
+    width: 15cqi;
+  }
+
+  .hero-pie {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+
+  .hero-fecha-grande span {
+    display: block;
+  }
+
+  .hero-fecha-grande {
+    font-size: 56px;
+  }
+
+  .cuenta {
+    grid-column: 1 / -1;
+  }
+
+  /* Qué es */
+  .definicion-contenido {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+  }
+
+  .definicion-foto {
+    max-width: none;
+  }
+
+  .definicion-foto .codigo-deco {
+    width: 48%;
+  }
+
+  /* Cómo funciona: tres columnas con los números grandes de los días */
+  .dias {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 24px;
+    border-top: 0;
+  }
+
+  .dia {
+    display: block;
+    border-bottom: 0;
+    padding-block: 0;
+  }
+
+  .dia-numero {
+    font-size: 26cqi;
+    line-height: 0.8;
+    margin-bottom: 28px;
+  }
+
+  .dia-numero--contorno {
+    -webkit-text-stroke-width: 3px;
+  }
+
+  .nooby--llamas {
+    position: absolute;
+    margin-top: 0;
+    left: auto;
+    right: -4%;
+    top: 16%;
+    width: 36%;
+  }
+
+  .llave-horas {
+    order: -1;
+  }
+
+  .dias {
+    position: relative;
+  }
+
+  .dia-nombre {
+    margin-top: 16px;
+  }
+
+  /* Retos */
+  .retos-encabezado {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .reto summary {
+    grid-template-columns: 64px 1fr 1fr auto;
+    grid-template-areas:
+      "num cat cat accion"
+      "num nombre empresa accion";
+    align-items: center;
+    padding: 20px 0 20px 16px;
+  }
+
+  .reto-num {
+    font-size: 48px;
+  }
+
+  .reto-categoria {
+    font-size: 32px;
+  }
+
+  .reto-accion-texto {
+    display: inline;
+  }
+
+  .reto-detalle {
+    grid-template-columns: minmax(0, 62ch);
+    padding: 0 24px 32px 96px;
+  }
+
+  /* Cronograma */
+  .fase-nombre {
+    font-size: 30px;
+  }
+
+  .fase-panel {
+    padding: 36px 40px;
+  }
+
+  .fase-panel h3 {
+    font-size: 40px;
+    padding-right: 120px;
+  }
+
+  .punto-deco {
+    right: 40px;
+    top: 32px;
+    width: 96px;
+  }
+
+  /* Tablet: el carrusel ocupa todo el ancho y los dos videos van uno al lado del otro debajo */
+  .videos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
+  /* Aliados: «Presentado por» a la izquierda, centrado a la altura de la primera fila de logos */
+  .nivel {
+    grid-template-columns: 160px 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+
+  .nivel dt {
+    display: flex;
+    align-items: center;
+    min-height: 112px; /* el mismo alto que una fila de logos */
+  }
+
+  .logo-aliado {
+    min-height: 112px;
+    --escala: 1.25;
+  }
+
+  /* Preguntas */
+  .preguntas-rejilla {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+  }
+
+  /* La introducción se queda fija mientras se recorren las preguntas */
+  .preguntas-intro {
+    position: sticky;
+    top: calc(var(--alto-header) + 24px);
+  }
+
+  /* Tamaños proporcionales al contenedor: a 768 px la columna de la introducción mide unos 267 px */
+  .signos span {
+    font-size: clamp(160px, 22cqi, 280px);
+  }
+
+  .nooby--faq {
+    width: clamp(75px, 8.6cqi, 103px);
+  }
+
+  .pregunta summary {
+    font-size: 19px;
+  }
+
+}
+
+/* Pie en tablet: como en celular, «Esto apenas empieza» va primero y a todo el ancho.
+   Debajo, los datos se reparten en dos columnas para que no quede una columna vacía. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .footer-frase {
+    font-size: 24cqi;
+  }
+
+  .nooby--footer {
+    width: 22cqi;
+    right: 4%;
+  }
+
+  .footer-datos {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+
+  .footer-logo,
+  .footer-legal {
+    grid-column: 1 / -1;
+  }
+
+  /* Escríbenos y Síguenos van a la derecha; a la izquierda quedan los datos del evento y «Organizan» */
+  .footer-columnas {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+}
+
+/* Pie en escritorio: los datos a la izquierda y la frase a la derecha */
+@media (min-width: 1024px) {
+  .footer-rejilla {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .footer-cierre {
+    order: 0;
+    align-self: end;
+  }
+
+  .footer-arriba--movil {
+    display: none;
+  }
+
+  .footer-arriba--escritorio {
+    display: inline-flex;
+    margin-top: 32px;
+  }
+
+  .footer-frase {
+    font-size: 16cqi;
+  }
+
+  .nooby--footer {
+    width: 14cqi;
+    right: 2%;
+  }
+}
+
+/* =========================================================
+   21. Escritorio (1180 px y más): menú completo en la cabecera
+   ========================================================= */
+
+@media (min-width: 1180px) {
+  .header {
+    padding-inline: max(var(--margen), calc((100% - var(--max)) / 2));
+    gap: 24px;
+  }
+
+  .menu-boton {
+    display: none;
+  }
+
+  .nav {
+    flex: 1;
+  }
+
+  .nav-panel {
+    position: static;
+    display: block;
+    padding: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .nav-indice,
+  .nav-movil-extra {
+    display: none;
+  }
+
+  .nav-lista {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    border: 0;
+  }
+
+  .nav-lista a,
+  .nav-lista li:first-child a {
+    min-height: 44px;
+    padding-inline: 14px;
+    border: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: none;
+    transition: color var(--t-ui);
+  }
+
+  .solo-escritorio {
+    display: inline;
+  }
+
+  .solo-movil {
+    display: none;
+  }
+
+  .header-boton {
+    padding-inline: 32px;
+  }
+}
+
+/* =========================================================
+   22. Escritorio (1024 px y más): distribución completa en columnas
+   ========================================================= */
+
+@media (min-width: 1024px) {
+  /* Galería en dos columnas: el carrusel a la izquierda y los videos uno sobre otro a la derecha */
+  .galeria {
+    align-items: start;
+  }
+
+  .videos {
+    grid-template-columns: none;
+    gap: 0;
+  }
+
+  /* Desde 1024 px hay más espacio entre la foto y el texto, así que el signo de código sale hacia ese espacio */
+  .definicion-foto .codigo-deco {
+    right: -28%;
+  }
+
+  .reticula {
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--reticula) 0 calc((100% - 11 * 24px) / 12),
+      transparent calc((100% - 11 * 24px) / 12) calc((100% - 11 * 24px) / 12 + 24px)
+    );
+  }
+
+  .regla-columnas {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--texto-tenue);
+    opacity: 0.6;
+  }
+
+  .hero-meta {
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: baseline;
+    margin-bottom: 20px;
+  }
+
+  .hero-pie {
+    grid-template-columns: minmax(0, 330fr) minmax(0, 458fr) minmax(0, 412fr);
+    column-gap: 0;
+    margin-top: 8px;
+  }
+
+  .hero-fecha-grande {
+    font-size: 64px;
+  }
+
+  .hero-lugar {
+    font-size: 16px;
+    padding-right: 16px; /* separa esta columna del texto que sigue */
+  }
+
+  .hero-propuesta {
+    padding-right: 32px;
+  }
+
+  .hero-propuesta p {
+    font-size: 20px;
+  }
+
+  .grupo-botones .boton {
+    flex: 0 0 auto;
+    min-width: 180px;
+  }
+
+  .cuenta {
+    grid-column: auto;
+    padding: 18px 20px;
+  }
+
+  .cuenta-numeros span {
+    font-size: min(86px, calc((100cqi - 30px) / 4.2));
+  }
+
+  .seccion {
+    padding-bottom: 96px;
+  }
+
+  .seccion > .contenedor {
+    padding-top: 48px;
+  }
+
+  .definicion-contenido {
+    grid-template-columns: minmax(0, 384fr) minmax(0, 126fr) minmax(0, 690fr);
+    gap: 0;
+    margin-top: 72px;
+  }
+
+  .definicion-texto {
+    grid-column: 3;
+  }
+
+  .lista-numerada li {
+    grid-template-columns: 126px 1fr;
+    font-size: 18px;
+  }
+
+  .texto-grande {
+    font-size: 24px;
+  }
+
+  .definicion-texto .texto-suave {
+    font-size: 17px;
+    max-width: 486px;
+  }
+
+  .fases-lista {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .fase {
+    border-right-width: 0;
+  }
+
+  .fase:last-child {
+    border-right-width: 1px;
+  }
+
+  .fase[aria-selected="true"] {
+    border-right-width: 2px;
+  }
+
+  .fase[aria-selected="true"] + .fase {
+    border-left-width: 0;
+  }
+
+  .fase-nombre {
+    font-size: 32px;
+  }
+
+  .fase-panel {
+    margin-top: 0;
+    border-top-width: 2px;
+  }
+
+  .galeria {
+    grid-template-columns: minmax(0, 792fr) minmax(0, 384fr);
+  }
+}
+
+/* Entre 1024 y 1279 px la columna de la cuenta regresiva es angosta, así que los números se hacen más pequeños */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cuenta-numeros span {
+    font-size: min(62px, calc((100cqi - 30px) / 4.2));
+  }
+}
+
+/* Celular en horizontal (pantallas de menos de 500 px de alto): el titular y la información
+   van uno al lado del otro, así la fecha y el texto se ven sin bajar.
+   El titular pasa a medir su tamaño con el ancho de su propia columna (container-type),
+   por eso Nooby, la selección y el cursor se achican junto con él. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1179px) {
+  .hero .contenedor {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 32px;
+    align-items: start;
+    padding-bottom: 32px;
+  }
+
+  .hero-meta {
+    grid-column: 1 / -1;
+  }
+
+  .hero-marca {
+    container-type: inline-size;
+  }
+
+  .hero-linea--1 {
+    font-size: 25.8cqi;
+  }
+
+  .hero-el {
+    display: inline;
+  }
+
+  .nooby--hero {
+    left: 82cqi;
+    top: -9cqi;
+    width: 15cqi;
+  }
+
+  .hero-pie {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .hero-fecha-grande {
+    font-size: 40px;
+  }
+
+  .hero-fecha-grande span {
+    display: inline;
+  }
+
+  .hero-propuesta p {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .cuenta {
+    grid-column: auto;
+  }
+}
+
+/* =========================================================
+   23. Movimiento
+   Según el brandboard: los elementos entran subiendo 32 px mientras
+   aparecen (0,8 s), uno tras otro cada 110 ms; la interfaz responde
+   en 0,2 s y sin rebotes. Si el usuario activó «reducir movimiento»
+   en su sistema, todo queda quieto.
+   ========================================================= */
+
+/* AOS: si la biblioteca no carga o el usuario pidió reducir movimiento, el contenido
+   se muestra completo desde el inicio (nunca queda oculto). */
+html:not(.aos-on) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.aos-on [data-aos="fade-up"] {
+  transform: translate3d(0, 32px, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: al cargar la página, la selección se arrastra sobre la palabra «SISTEMA» */
+  .sistema-relleno {
+    animation: seleccionar 1.1s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .seleccion {
+    transform-origin: left center;
+    animation: arrastrar 1.1s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .seleccion-etiqueta {
+    animation: aparecer 0.3s 1.3s ease-out both;
+  }
+
+  .cursor-deco {
+    animation: cursor 1.1s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .nooby--hero {
+    animation: flotar 4.8s 1.5s ease-in-out infinite alternate;
+  }
+
+  .cursor-texto,
+  .cam-caret.visible {
+    animation: parpadeo 1.1s steps(1) infinite;
+  }
+}
+
+@keyframes seleccionar {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 calc(100% - 1.873em) 0 0); }
+}
+
+@keyframes arrastrar {
+  from { width: 0; }
+  to { width: 1.895em; }
+}
+
+@keyframes cursor {
+  from { transform: translateX(-1.78em); }
+  to { transform: translateX(0); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes flotar {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+@keyframes parpadeo {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

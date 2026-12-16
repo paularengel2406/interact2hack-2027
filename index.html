@@ -1,0 +1,1805 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Interact2Hack 2027 · Hackathon USFQ · 19–21 de febrero</title>
+    <meta
+      name="description"
+      content="Interact2Hack 2027, tercera edición del hackathon de la USFQ: 19–21 de febrero de 2027 en el Campus Cumbayá, Quito. Tres días y 32 horas para resolver retos reales de empresas, aunque nunca hayas programado."
+    />
+    <meta name="theme-color" content="#050307" />
+
+    <!-- Open Graph: título, descripción e imagen que aparecen al compartir el enlace en redes.
+         PENDIENTE al publicar:
+         1. Cambiar og:image por la URL absoluta: <meta property="og:image" content="https://(dirección final)/img/og/og-26-018-1200x630.jpg" />
+         2. Añadir: <meta property="og:url" content="https://(dirección final)/" />
+         3. Comprobar la vista previa real compartiendo el enlace (WhatsApp, Instagram, LinkedIn). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Interact2Hack" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:title" content="Interact2Hack 2027 · Hackea el sistema" />
+    <meta
+      property="og:description"
+      content="Tercera edición del hackathon de la USFQ. 19–21 de febrero de 2027, Campus Cumbayá. Early bird del 5 al 20 de enero."
+    />
+    <meta property="og:image" content="img/og/og-26-018-1200x630.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Participantes de Interact2Hack 2026 celebrando en el atrio, con el logotipo de Interact2Hack" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="img/logos/icono-i2h-180.png" />
+    <link rel="apple-touch-icon" href="img/logos/icono-i2h-180.png" />
+
+    <!-- Fuentes del brandboard desde Google Fonts (licencia SIL OFL). preconnect adelanta la conexión para que carguen antes. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Sora:wght@400;600&display=swap"
+    />
+
+    <!-- Biblioteca AOS 2.3.4 (licencia MIT): anima la entrada de los elementos al hacer scroll -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Estilos del sitio (brandboard «Señal Neón») -->
+    <link rel="stylesheet" href="interact.css" />
+    <!-- Usamos solo el modo oscuro porque el brandboard pide fondo negro. Los colores están como variables en interact.css (sección 1). -->
+  </head>
+
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <!-- SECCIÓN: cabecera -->
+    <header class="header zona-oscura" data-header>
+      <a href="#inicio" class="logo">
+        <img src="img/logos/logo-i2h-3d-480.webp" alt="Interact2Hack, inicio" width="480" height="229" />
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <div class="nav-panel" id="menu-principal" data-menu>
+          <p class="nav-indice" aria-hidden="true">Índice</p>
+          <ul class="nav-lista">
+            <li><a href="#evento">Evento</a></li>
+            <li><a href="#retos">Retos</a></li>
+            <li><a href="#premios">Premios</a></li>
+            <li><a href="#inscripcion">Inscripción</a></li>
+            <li><a href="#cronograma">Cronograma</a></li>
+            <li><a href="#preguntas"><span class="solo-escritorio">FAQ</span><span class="solo-movil">Preguntas</span></a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+          <div class="nav-movil-extra">
+            <a href="#inscripcion" class="boton boton--primario boton--ancho">Inscríbete</a>
+            <p>19–21 de febrero de 2027 · Campus Cumbayá<br />Early bird: 5–20 de enero</p>
+            <a class="enlace-icono" href="https://www.instagram.com/cocoausfq/" rel="noopener" target="_blank">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+              @cocoausfq<span class="sr-only"> en Instagram (se abre en otra pestaña)</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-acciones">
+        <a href="#inscripcion" class="boton boton--secundario header-boton">Inscríbete</a>
+        <button class="boton-icono menu-boton" type="button" aria-controls="menu-principal" aria-expanded="false" data-menu-boton>
+          <span class="menu-barras" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="sr-only" data-menu-texto>Abrir menú</span>
+        </button>
+      </div>
+    </header>
+    <!-- FIN SECCIÓN: cabecera -->
+
+    <main id="contenido">
+      <!-- SECCIÓN: hero -->
+      <section class="hero tramo" id="inicio" aria-labelledby="hero-titulo">
+        <div class="reticula" aria-hidden="true"></div>
+        <div class="contenedor">
+          <ol class="regla-columnas" aria-hidden="true">
+            <li>01</li><li>02</li><li>03</li><li>04</li><li>05</li><li>06</li>
+            <li>07</li><li>08</li><li>09</li><li>10</li><li>11</li><li>12</li>
+          </ol>
+
+          <div class="hero-meta">
+            <p class="kicker">Tercera edición · Hackathon USFQ</p>
+          </div>
+
+          <div class="hero-marca">
+          <h1 class="hero-titulo" id="hero-titulo">
+            <span class="sr-only">Interact2Hack 2027: </span>
+            <span class="hero-linea hero-linea--1">Hackea <span class="hero-el">el</span></span>
+            <span class="hero-linea hero-linea--2">
+              <span class="sistema">Sistema<span class="sistema-relleno" aria-hidden="true">Sistema</span></span>
+              <span class="seleccion" aria-hidden="true">
+                <span class="seleccion-etiqueta">sistema.i2h — editando</span>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <img class="cursor-deco" src="img/deco/cursor-flecha.svg" alt="" width="105" height="99" />
+            </span>
+          </h1>
+
+          <img
+            class="nooby nooby--hero"
+            src="img/nooby/oficiales/webp/nooby-sentado-saludando-640.webp"
+            alt="Nooby, la mascota de Interact2Hack, saluda sentado sobre el titular"
+            width="530"
+            height="640"
+            fetchpriority="high"
+          />
+          </div>
+
+          <div class="hero-pie">
+            <div class="hero-fecha">
+              <p class="hero-fecha-grande">19—21 <span>Feb 2027</span></p>
+              <p class="hero-lugar">Campus Cumbayá, USFQ&nbsp;·&nbsp;Quito<br />Presencial · 32 horas</p>
+            </div>
+
+            <div class="hero-propuesta">
+              <p>El hackathon donde Ecuador descubre su próximo talento tech. Tres días para resolver retos reales de empresas, aunque nunca hayas programado.</p>
+              <div class="grupo-botones">
+                <a href="#inscripcion" class="boton boton--primario">Inscríbete</a>
+                <a href="#retos" class="boton boton--secundario">Ver los retos</a>
+              </div>
+            </div>
+
+            <!-- Cuenta regresiva: el JavaScript elige la siguiente fecha importante (apertura, cierre del early bird o inicio del hackathon), así nunca se queda en cero -->
+            <div class="cuenta" data-cuenta>
+              <p class="cuenta-titulo" data-cuenta-titulo>Cierra el early bird · 20 ene</p>
+              <div class="cuenta-numeros" role="timer" aria-live="off" data-cuenta-numeros>
+                <p><span data-cuenta-d>--</span><small>días</small></p>
+                <p><span data-cuenta-h>--</span><small>h</small></p>
+                <p><span data-cuenta-m>--</span><small>min</small></p>
+                <p><span data-cuenta-s>--</span><small>s</small></p>
+              </div>
+              <p class="cuenta-nota" data-cuenta-nota>Early bird: 5–20 de enero de 2027</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- FIN SECCIÓN: hero -->
+
+      <div class="cruce" aria-hidden="true"></div>
+
+      <!-- SECCIÓN: qué es (sobre el evento) -->
+      <section class="seccion definicion tramo" id="evento" aria-labelledby="evento-titulo">
+        <div class="contenedor">
+          <p class="kicker" data-aos="fade-up">Qué es Interact2Hack</p>
+          <h2 class="definicion-titulo" id="evento-titulo" data-aos="fade-up" data-aos-delay="110">
+            <span class="tachado"><span class="tachado-texto">No es un concurso de programación.</span></span>
+            <span class="definicion-afirmacion"><span class="definicion-puente">Es donde tus ideas se convierten en</span> <span class="definicion-remate"><mark>soluciones reales</mark>.</span></span>
+          </h2>
+
+          <div class="definicion-contenido">
+            <figure class="definicion-foto marco-foto" data-aos="fade-up">
+              <!-- Foto oficial 25-069 (edición 2025) -->
+              <img
+                src="img/fotos/25-069-1200.webp"
+                srcset="img/fotos/25-069-800.webp 800w, img/fotos/25-069-1200.webp 1200w, img/fotos/25-069-1600.webp 1600w"
+                sizes="720px"
+                alt="Un participante explica su idea con entusiasmo a su equipo, reunido alrededor de la mesa, durante Interact2Hack 2025"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+              <img class="codigo-deco" src="img/deco/codigo-lima.svg" alt="" width="185" height="99" loading="lazy" />
+            </figure>
+
+            <div class="definicion-texto">
+              <p class="texto-grande" data-aos="fade-up">Durante tres días formas parte de un equipo, resuelves retos reales de empresas, recibes mentorías de profesionales y presentas tu solución ante un jurado. No importa si tu talento está en el diseño, la tecnología o los negocios: aquí lo pones en práctica.</p>
+              <p class="texto-suave" data-aos="fade-up" data-aos-delay="110">Lo organizan la carrera de Diseño de Medios Interactivos de la USFQ y NESTLab, la incubadora de startups tech de la USFQ.</p>
+              <ol class="lista-numerada">
+                <li data-aos="fade-up"><span>01</span>Equipos de colegio, universidad y profesionales jóvenes</li>
+                <li data-aos="fade-up" data-aos-delay="110"><span>02</span>Mentores y jurado de la industria y la academia</li>
+                <li data-aos="fade-up" data-aos-delay="220"><span>03</span>Premios, becas y trainee programs</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- FIN SECCIÓN: qué es -->
+
+      <!-- SECCIÓN: cómo funciona -->
+      <section class="seccion funcionamiento tramo" id="como-funciona" aria-labelledby="como-titulo">
+        <div class="contenedor">
+          <h2 class="titulo-h1" id="como-titulo" data-aos="fade-up">Cómo funciona</h2>
+
+          <ol class="dias">
+            <li class="dia" data-aos="fade-up">
+              <p class="dia-numero dia-numero--contorno" aria-hidden="true">19</p>
+              <h3 class="dia-nombre">Viernes 19 · Feb 2027</h3>
+              <p>Apertura, presentación de los retos y formación de equipos.</p>
+            </li>
+            <li class="dia" data-aos="fade-up" data-aos-delay="110">
+              <p class="dia-numero dia-numero--lleno" aria-hidden="true">20<!--
+                Nooby programando. Solo la primera imagen tiene src; las demás usan data-src y el JavaScript
+                las carga cuando la sección se acerca, para no hacer más lenta la carga inicial.
+                Este comentario va pegado al «20» y a Nooby para que no quede un espacio entre ellos.
+              --><span class="nooby-codigo" data-nooby-codigo><img
+                class="nooby-codigo-base"
+                src="img/nooby/poses-ia/secuencias/programando-animado/webp/prog-anim-base-tecleo-a-360.webp"
+                alt=""
+                width="304"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              /><img
+                class="nooby-codigo-b"
+                data-src="img/nooby/poses-ia/secuencias/programando-animado/webp/prog-anim-base-tecleo-b-360.webp"
+                alt=""
+                width="304"
+                height="360"
+                decoding="async"
+              /><img
+                class="nooby-codigo-ojos"
+                data-ojos="medio"
+                data-src="img/nooby/poses-ia/secuencias/programando-animado/webp/prog-anim-capa-ojos-medio-160.webp"
+                alt=""
+                width="160"
+                height="69"
+                decoding="async"
+              /><img
+                class="nooby-codigo-ojos"
+                data-ojos="cerrados"
+                data-src="img/nooby/poses-ia/secuencias/programando-animado/webp/prog-anim-capa-ojos-cerrados-160.webp"
+                alt=""
+                width="160"
+                height="69"
+                decoding="async"
+              /></span></p>
+              <h3 class="dia-nombre">Sábado 20 · Feb 2027</h3>
+              <p>Desarrollo, mentorías y master talks. En la noche, la noche de código.</p>
+            </li>
+            <li class="dia dia--cierre" data-aos="fade-up" data-aos-delay="220">
+              <p class="dia-numero dia-numero--contorno" aria-hidden="true">21</p>
+              <img
+                class="nooby nooby--llamas"
+                src="img/nooby/oficiales/webp/nooby-con-llamas-400.webp"
+                alt=""
+                width="297"
+                height="400"
+                loading="lazy"
+              />
+              <h3 class="dia-nombre">Domingo 21 · Feb 2027</h3>
+              <p>Entrega de soluciones, pitch ante el jurado y premiación.</p>
+            </li>
+          </ol>
+          <p class="llave-horas"><span>32 horas de desarrollo</span></p>
+
+          <!-- PROVISIONAL: horarios de cada día, agenda del viernes, sábado y domingo (por confirmar) -->
+          <p class="aviso">La agenda con horarios de cada día se publicará antes del evento.</p>
+        </div>
+      </section>
+      <!-- FIN SECCIÓN: cómo funciona -->
+
+      <div class="cruce" aria-hidden="true"></div>
+
+      <!-- SECCIÓN: retos -->
+      <!-- PROVISIONAL: retos 2027, nombres, empresas, descripciones y categorías (por confirmar). Se muestran las categorías de 2026 como referencia -->
+      <section class="seccion retos tramo" id="retos" aria-labelledby="retos-titulo">
+        <div class="contenedor">
+          <div class="retos-encabezado">
+            <h2 class="titulo-display" id="retos-titulo" data-aos="fade-up">Los 5<br />retos</h2>
+            <!-- Nooby investiga los retos con su lupa -->
+            <img
+              class="nooby nooby--retos"
+              src="img/nooby/poses-ia/estaticas/webp/nooby-curioso-480.webp"
+              alt=""
+              width="452"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="retos-intro" data-aos="fade-up" data-aos-delay="110">
+              <p class="texto-suave">Cinco problemas reales planteados por empresas. Elige el que más te mueva y arma tu solución en 32 horas.</p>
+              <!-- PROVISIONAL: categorías de 2026 como referencia -->
+              <p class="aviso">Próximamente conocerás los cinco retos de esta edición. Mientras tanto, estas fueron las categorías de 2026.</p>
+            </div>
+          </div>
+
+          <div class="retos-tabla">
+            <p class="retos-cabecera" aria-hidden="true">
+              <span>N.º</span><span>Reto</span><span>Empresa aliada</span><span>Categoría</span>
+            </p>
+
+            <details class="reto" open data-aos="fade-up">
+              <summary>
+                <span class="reto-num">01</span>
+                <!-- PROVISIONAL: nombre del reto (.reto-nombre) y empresa aliada (.reto-empresa) -->
+                <span class="reto-categoria">IA</span>
+                <span class="reto-accion"><span class="reto-accion-texto"></span><span class="caja-signo" aria-hidden="true"></span></span>
+              </summary>
+              <div class="reto-detalle">
+                <!-- PROVISIONAL: descripción del reto y logo de la empresa (.hueco-logo) -->
+                <p>Conoces el enunciado completo en la apertura del viernes 19 de febrero. La empresa que lo propone premia a la mejor solución.</p>
+              </div>
+            </details>
+
+            <details class="reto" data-aos="fade-up">
+              <summary>
+                <span class="reto-num">02</span>
+                <!-- PROVISIONAL: nombre del reto (.reto-nombre) y empresa aliada (.reto-empresa) -->
+                <span class="reto-categoria">Aplicaciones</span>
+                <span class="reto-accion"><span class="reto-accion-texto"></span><span class="caja-signo" aria-hidden="true"></span></span>
+              </summary>
+              <div class="reto-detalle">
+                <!-- PROVISIONAL: descripción del reto y logo de la empresa (.hueco-logo) -->
+                <p>Conoces el enunciado completo en la apertura del viernes 19 de febrero. La empresa que lo propone premia a la mejor solución.</p>
+              </div>
+            </details>
+
+            <details class="reto" data-aos="fade-up">
+              <summary>
+                <span class="reto-num">03</span>
+                <!-- PROVISIONAL: nombre del reto (.reto-nombre) y empresa aliada (.reto-empresa) -->
+                <span class="reto-categoria">Videojuegos y UX/UI</span>
+                <span class="reto-accion"><span class="reto-accion-texto"></span><span class="caja-signo" aria-hidden="true"></span></span>
+              </summary>
+              <div class="reto-detalle">
+                <!-- PROVISIONAL: descripción del reto y logo de la empresa (.hueco-logo) -->
+                <p>Conoces el enunciado completo en la apertura del viernes 19 de febrero. La empresa que lo propone premia a la mejor solución.</p>
+              </div>
+            </details>
+
+            <details class="reto" data-aos="fade-up">
+              <summary>
+                <span class="reto-num">04</span>
+                <!-- PROVISIONAL: nombre del reto (.reto-nombre) y empresa aliada (.reto-empresa) -->
+                <span class="reto-categoria">Datos</span>
+                <span class="reto-accion"><span class="reto-accion-texto"></span><span class="caja-signo" aria-hidden="true"></span></span>
+              </summary>
+              <div class="reto-detalle">
+                <!-- PROVISIONAL: descripción del reto y logo de la empresa (.hueco-logo) -->
+                <p>Conoces el enunciado completo en la apertura del viernes 19 de febrero. La empresa que lo propone premia a la mejor solución.</p>
+              </div>
+            </details>
+
+            <details class="reto" data-aos="fade-up">
+              <summary>
+                <span class="reto-num">05</span>
+                <!-- PROVISIONAL: nombre del reto (.reto-nombre) y empresa aliada (.reto-empresa) -->
+                <span class="reto-categoria">Marketing digital</span>
+                <span class="reto-accion"><span class="reto-accion-texto"></span><span class="caja-signo" aria-hidden="true"></span></span>
+              </summary>
+              <div class="reto-detalle">
+                <!-- PROVISIONAL: descripción del reto y logo de la empresa (.hueco-logo) -->
+                <p>Conoces el enunciado completo en la apertura del viernes 19 de febrero. La empresa que lo propone premia a la mejor solución.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <!-- FIN SECCIÓN: retos -->
+
+      <!-- SECCIÓN: premios y beneficios -->
+      <!-- PROVISIONAL: premios 2027, montos y tipos de premio por reto, becas, trainee programs y beneficios para colegios (por confirmar) -->
+      <section class="seccion premios tramo" id="premios" aria-labelledby="premios-titulo">
+        <div class="contenedor">
+          <p class="kicker" data-aos="fade-up">Premios y beneficios</p>
+
+          <div class="premios-rejilla">
+            <div class="premio-mayor" data-aos="fade-up">
+              <span class="beneficio-num" aria-hidden="true">01</span>
+              <h2 class="premios-titulo" id="premios-titulo">Premios <span>por reto</span></h2>
+              <p class="premio-cinco"><strong>5</strong><span>retos de empresas aliadas que premian a las mejores soluciones.</span></p>
+            </div>
+
+            <ul class="beneficios">
+              <li class="beneficio" data-aos="fade-up" data-aos-delay="110">
+                <span class="beneficio-num" aria-hidden="true">02</span>
+                <h3 class="beneficio-titulo">Becas</h3>
+              </li>
+              <li class="beneficio beneficio--contorno" data-aos="fade-up" data-aos-delay="220">
+                <span class="beneficio-num" aria-hidden="true">03</span>
+                <h3 class="beneficio-titulo">Trainee programs</h3>
+                <p>Con las empresas aliadas.</p>
+              </li>
+            </ul>
+
+            <div class="colegio" data-aos="fade-up">
+              <figure class="colegio-foto marco-foto">
+                <!-- Foto oficial 25-071 (edición 2025) -->
+                <img
+                  src="img/fotos/25-071-1200.webp"
+                  srcset="img/fotos/25-071-800.webp 800w, img/fotos/25-071-1200.webp 1200w, img/fotos/25-071-1600.webp 1600w"
+                  sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw"
+                  alt="Dos participantes conversan sobre su proyecto frente a sus portátiles, rodeadas de otros equipos, durante Interact2Hack 2025"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="colegio-texto">
+                <p class="kicker kicker--blanco">Si estás en el colegio</p>
+                <h3 class="colegio-titulo"><mark>Becas y descuento</mark> en el examen de ingreso a la USFQ</h3>
+              </div>
+            </div>
+          </div>
+
+          <p class="aviso">Los montos de los premios y el detalle de las becas se anunciarán junto con los retos. El beneficio para colegios corresponde a la edición 2026.</p>
+        </div>
+      </section>
+      <!-- FIN SECCIÓN: premios y beneficios -->
+
+      <!-- SECCIÓN: inscripción y precios (único bloque morado de la vista) -->
+      <!-- PROVISIONAL: precios 2027 (por confirmar). Se muestran los de 2026 como referencia: USD 10 comunidad USFQ y colegios, USD 15 público general -->
+      <section class="inscripcion tramo" id="inscripcion" aria-labelledby="inscripcion-titulo">
+        <div class="contenedor inscripcion-rejilla">
+          <h2 class="kicker kicker--tinta inscripcion-titulo" id="inscripcion-titulo">Inscripción y precios</h2>
+
+          <ul class="precios">
+            <li class="precio" data-aos="fade-up">
+              <p class="precio-valor"><span>USD</span> 10</p>
+              <p class="precio-tipo">Comunidad USFQ y colegios</p>
+            </li>
+            <li class="precio precio--contorno" data-aos="fade-up" data-aos-delay="110">
+              <p class="precio-valor"><span>USD</span> 15</p>
+              <p class="precio-tipo">Público general</p>
+            </li>
+          </ul>
+          <p class="inscripcion-nota">Valores de la edición 2026, como referencia. Los precios de 2027 se publicarán al abrir las inscripciones.</p>
+
+          <div class="pase" data-aos="fade-up" data-aos-delay="220">
+            <div class="pase-tarjeta zona-oscura" aria-hidden="true">
+              <span class="pase-cinta" aria-hidden="true"></span>
+              <span class="pase-ranura"></span>
+              <img class="pase-logo" src="img/logos/logo-i2h.png" alt="" width="1200" height="364" loading="lazy" />
+              <p class="pase-tipo">Pase · Interact2Hack 2027</p>
+              <p class="pase-nombre">Tu nombre</p>
+              <p class="pase-equipo">Equipo · Reto</p>
+              <p class="pase-fecha">19—21 Feb 2027</p>
+              <p class="pase-lugar">Campus Cumbayá, USFQ</p>
+            </div>
+          </div>
+
+          <div class="inscripcion-pie">
+            <div>
+              <p class="inscripcion-fechas">Early bird: 5–20 de enero de 2027<br />Generales: desde el 21 de enero</p>
+              <!-- PROVISIONAL: aviso visible mientras no exista el enlace de inscripción. Borrarlo junto con el aria-describedby del botón cuando se coloque el enlace real -->
+              <p class="inscripcion-aviso" id="aviso-enlace">El enlace al formulario se publicará al abrir las inscripciones.</p>
+            </div>
+            <!-- PROVISIONAL: enlace de inscripción, formulario o portal de pago de la USFQ (por confirmar). Reemplazar href="#inscripcion" -->
+            <div class="pie-cta">
+              <!-- Nooby, de pie sobre el botón, lo señala -->
+              <img
+                class="pase-nooby"
+                src="img/nooby/poses-ia/estaticas/webp/nooby-senalando-abajo-360.webp"
+                alt=""
+                width="299"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              />
+              <a href="#inscripcion" class="boton boton--tinta" data-provisional data-cta-inscripcion aria-describedby="aviso-enlace">Inscríbete en early bird</a>
+            </div>
+            <p class="chip chip--tinta" data-cierre>Cierre más próximo: 20 de enero</p>
+          </div>
+        </div>
+      </section>
+      <!-- FIN SECCIÓN: inscripción y precios -->
+
+      <div class="cruce" aria-hidden="true"></div>
+
+      <!-- SECCIÓN: cronograma -->
+      <!-- PROVISIONAL: horarios de cada fase y cierre de las inscripciones generales (por confirmar) -->
+      <section class="seccion cronograma tramo" id="cronograma" aria-labelledby="cronograma-titulo">
+        <div class="contenedor">
+          <div class="cronograma-encabezado">
+            <h2 class="titulo-display" id="cronograma-titulo" data-aos="fade-up">Cronograma</h2>
+            <p class="aviso">Los horarios y el cierre de las inscripciones generales se publicarán pronto.</p>
+            <!-- Nooby se orienta con su mapa por las fases -->
+            <img
+              class="nooby nooby--mapa"
+              src="img/nooby/poses-ia/estaticas/webp/nooby-con-mapa-360.webp"
+              alt=""
+              width="319"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="regla-fechas" aria-hidden="true">
+            <span class="regla-mes">Enero 2027</span>
+            <span class="regla-mes regla-mes--feb">Febrero 2027</span>
+            <span class="regla-marcas"></span>
+            <span class="tramo-fase tramo-fase--1"></span>
+            <span class="tramo-fase tramo-fase--2"></span>
+            <span class="tramo-fase tramo-fase--3"></span>
+            <span class="marca-fase marca-fase--1">1</span>
+            <span class="marca-fase marca-fase--2">2</span>
+            <span class="marca-fase marca-fase--3">3</span>
+            <span class="marca-fase marca-fase--4">4</span>
+          </div>
+
+          <div class="fases" data-pestanas>
+            <div class="fases-lista" role="tablist" aria-label="Fases de Interact2Hack 2027">
+              <button class="fase" type="button" role="tab" id="fase-1" aria-controls="panel-1" aria-selected="true">
+                <span class="fase-num">1</span><span class="fase-nombre">Early bird</span><span class="fase-fecha">5–20 ene</span>
+                <span class="fase-estado" data-estado-fase="1"></span>
+              </button>
+              <button class="fase" type="button" role="tab" id="fase-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">
+                <span class="fase-num">2</span><span class="fase-nombre">Generales</span><span class="fase-fecha">Desde 21 ene</span>
+                <span class="fase-estado" data-estado-fase="2"></span>
+              </button>
+              <button class="fase" type="button" role="tab" id="fase-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">
+                <span class="fase-num">3</span><span class="fase-nombre">Hackathon</span><span class="fase-fecha">19–21 feb</span>
+                <span class="fase-estado" data-estado-fase="3"></span>
+              </button>
+              <button class="fase" type="button" role="tab" id="fase-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">
+                <span class="fase-num">4</span><span class="fase-nombre">Pitch y premiación</span><span class="fase-fecha">21 feb</span>
+                <span class="fase-estado" data-estado-fase="4"></span>
+              </button>
+            </div>
+
+            <div class="fase-panel" role="tabpanel" id="panel-1" aria-labelledby="fase-1" tabindex="0">
+              <h3>Early bird · <span class="sin-corte">5–20</span> de enero de 2027</h3>
+              <p>Primera ventana de inscripción, con el precio más bajo. Inscribes a tu equipo o te inscribes solo y formas equipo el viernes.</p>
+              <img class="punto-deco" src="img/deco/terminal-lima.svg" alt="" width="120" height="96" loading="lazy" />
+            </div>
+            <div class="fase-panel" role="tabpanel" id="panel-2" aria-labelledby="fase-2" tabindex="0">
+              <h3>Generales · desde el 21 de enero de 2027</h3>
+              <p>Segunda ventana de inscripción, para quienes no alcanzaron el early bird. Puedes inscribirte con tu equipo o llegar solo.</p>
+              <img class="punto-deco" src="img/deco/terminal-lima.svg" alt="" width="120" height="96" loading="lazy" />
+            </div>
+            <div class="fase-panel" role="tabpanel" id="panel-3" aria-labelledby="fase-3" tabindex="0">
+              <h3>Hackathon · <span class="sin-corte">19–21</span> de febrero de 2027</h3>
+              <p>Tres días en el Campus Cumbayá: apertura y formación de equipos el viernes; desarrollo, mentorías, master talks y la noche de código el sábado.</p>
+              <img class="punto-deco" src="img/deco/terminal-lima.svg" alt="" width="120" height="96" loading="lazy" />
+            </div>
+            <div class="fase-panel" role="tabpanel" id="panel-4" aria-labelledby="fase-4" tabindex="0">
+              <h3>Pitch y premiación · domingo 21 de febrero</h3>
+              <p>Entrega de soluciones, pitch ante el jurado y premiación.</p>
+              <img class="punto-deco" src="img/deco/terminal-lima.svg" alt="" width="120" height="96" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- FIN SECCIÓN: cronograma -->
+
+      <!-- SECCIÓN: ediciones anteriores -->
+      <section class="seccion ediciones tramo" id="ediciones" aria-labelledby="ediciones-titulo">
+        <div class="contenedor">
+          <h2 class="titulo-h2" id="ediciones-titulo" data-aos="fade-up">Ediciones anteriores</h2>
+
+          <div class="impacto">
+            <p class="cifra-mayor" data-aos="fade-up">
+              <strong class="cifra-foto">247<img
+                class="nooby nooby--album"
+                src="img/nooby/poses-ia/estaticas/webp/nooby-album-de-fotos-440.webp"
+                alt=""
+                width="302"
+                height="440"
+                loading="lazy"
+                decoding="async"
+              /></strong>
+              <span class="cifra-etiqueta">Participantes en 2026</span>
+              <small>139 en 2025</small>
+              <small class="cifra-credito">Foto de la edición 2025</small>
+            </p>
+            <ul class="cifras">
+              <li class="cifra" data-aos="fade-up" data-aos-delay="110"><strong>55</strong><span>Equipos</span><small>27 en 2025</small></li>
+              <li class="cifra cifra--contorno" data-aos="fade-up" data-aos-delay="220"><strong>53</strong><span>Mentores de la industria</span><small>en 2026</small></li>
+              <li class="cifra" data-aos="fade-up" data-aos-delay="330"><strong>27</strong><span>Instituciones</span><small>en 2026</small></li>
+            </ul>
+            <p class="cifras-fuente">Además: 19 jurados · 91 % de sentimiento positivo · 1,4 millones de audiencia potencial en medios. Fuente: reportes de impacto 2025 y 2026.</p>
+          </div>
+
+          <div class="galeria">
+            <div class="carrusel" data-carrusel>
+              <!-- Fotos oficiales de las ediciones 2025 y 2026 -->
+              <ul class="carrusel-pista" data-carrusel-pista tabindex="0" aria-label="Galería de fotos de ediciones anteriores">
+                <li class="carrusel-foto marco-foto" data-pie="Trabajo en equipo · Edición 2025">
+                  <img
+                    src="img/fotos/25-047-1200.webp"
+                    srcset="img/fotos/25-047-800.webp 800w, img/fotos/25-047-1200.webp 1200w, img/fotos/25-047-1600.webp 1600w"
+                    sizes="(min-width: 1024px) 720px, 100vw"
+                    alt="Un equipo choca las manos y se ríe alrededor de un portátil en Interact2Hack 2025"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+                <li class="carrusel-foto marco-foto" data-pie="Mentorías · Edición 2026">
+                  <img
+                    src="img/fotos/26-043-1200.webp"
+                    srcset="img/fotos/26-043-800.webp 800w, img/fotos/26-043-1200.webp 1200w, img/fotos/26-043-1600.webp 1600w"
+                    sizes="(min-width: 1024px) 720px, 100vw"
+                    alt="Un mentor saluda con un apretón de manos a una participante en Interact2Hack 2026"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+                <li class="carrusel-foto marco-foto" data-pie="Pitch ante el jurado · Edición 2025">
+                  <img
+                    src="img/fotos/25-002-1200.webp"
+                    srcset="img/fotos/25-002-800.webp 800w, img/fotos/25-002-1200.webp 1200w, img/fotos/25-002-1600.webp 1600w"
+                    sizes="(min-width: 1024px) 720px, 100vw"
+                    alt="Un equipo presenta el prototipo de su app ante el jurado en Interact2Hack 2025"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+                <li class="carrusel-foto marco-foto" data-pie="Colaboración · Edición 2026">
+                  <img
+                    src="img/fotos/26-025-1200.webp"
+                    srcset="img/fotos/26-025-800.webp 800w, img/fotos/26-025-1200.webp 1200w, img/fotos/26-025-1600.webp 1600w"
+                    sizes="(min-width: 1024px) 720px, 100vw"
+                    alt="Seis participantes se inclinan sobre la mesa para mirar el mismo portátil en Interact2Hack 2026"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+                <li class="carrusel-foto marco-foto" data-pie="La sala de trabajo · Edición 2025">
+                  <img
+                    src="img/fotos/25-015-1200.webp"
+                    srcset="img/fotos/25-015-800.webp 800w, img/fotos/25-015-1200.webp 1200w, img/fotos/25-015-1600.webp 1600w"
+                    sizes="(min-width: 1024px) 720px, 100vw"
+                    alt="La sala de trabajo llena de participantes con sus portátiles en Interact2Hack 2025"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+                <li class="carrusel-foto marco-foto" data-pie="Presentaciones · Edición 2026">
+                  <img
+                    src="img/fotos/26-016-1200.webp"
+                    srcset="img/fotos/26-016-800.webp 800w, img/fotos/26-016-1200.webp 1200w, img/fotos/26-016-1600.webp 1600w"
+                    sizes="(min-width: 1024px) 720px, 100vw"
+                    alt="Dos participantes presentan su proyecto en el escenario de Interact2Hack 2026"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+                <li class="carrusel-foto marco-foto" data-pie="Celebración · Edición 2025">
+                  <img
+                    src="img/fotos/25-030-1200.webp"
+                    srcset="img/fotos/25-030-800.webp 800w, img/fotos/25-030-1200.webp 1200w, img/fotos/25-030-1600.webp 1600w"
+                    sizes="(min-width: 1024px) 720px, 100vw"
+                    alt="Un equipo abrazado y sonriente frente a la pantalla con su solución en Interact2Hack 2025"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+                <li class="carrusel-foto marco-foto" data-pie="Aliados y participantes · Edición 2026">
+                  <img
+                    src="img/fotos/26-092-1200.webp"
+                    srcset="img/fotos/26-092-800.webp 800w, img/fotos/26-092-1200.webp 1200w, img/fotos/26-092-1600.webp 1600w"
+                    sizes="(min-width: 1024px) 720px, 100vw"
+                    alt="Profesionales de una empresa aliada conversan con participantes en Interact2Hack 2026"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+                <li class="carrusel-foto marco-foto" data-pie="Foto grupal · Edición 2026">
+                  <img
+                    src="img/fotos/26-018-1200.webp"
+                    srcset="img/fotos/26-018-800.webp 800w, img/fotos/26-018-1200.webp 1200w, img/fotos/26-018-1600.webp 1600w"
+                    sizes="(min-width: 1024px) 720px, 100vw"
+                    alt="Decenas de participantes posan juntos y saludan a la cámara en la sala de Interact2Hack 2026"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+              </ul>
+              <div class="carrusel-controles">
+                <button class="boton-cuadrado" type="button" data-carrusel-anterior><span aria-hidden="true">‹</span><span class="sr-only">Foto anterior</span></button>
+                <button class="boton-cuadrado" type="button" data-carrusel-siguiente><span aria-hidden="true">›</span><span class="sr-only">Foto siguiente</span></button>
+                <p class="carrusel-estado" aria-live="polite" data-carrusel-estado>1 / 9 · Trabajo en equipo · Edición 2025</p>
+                <span class="carrusel-puntos" aria-hidden="true" data-carrusel-puntos></span>
+              </div>
+            </div>
+
+            <div class="videos">
+              <div class="video" data-video="4qnq7PIhb_k" data-video-titulo="Recap Interact2Hack 2025">
+                <img
+                  class="video-portada video-portada--2025"
+                  src="img/fotos/25-020-1200.webp"
+                  srcset="img/fotos/25-020-800.webp 800w, img/fotos/25-020-1200.webp 1200w, img/fotos/25-020-1600.webp 1600w"
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                  alt=""
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <button class="video-boton" type="button">
+                  <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><circle cx="28" cy="28" r="26.8" /><path d="M24 21 35 28 24 35Z" /></svg>
+                  <span class="video-titulo">Recap 2025</span>
+                  <span class="video-texto">Primera edición · se carga al hacer clic</span>
+                  <span class="sr-only">Reproducir el video Recap Interact2Hack 2025</span>
+                </button>
+              </div>
+              <a class="enlace-youtube" href="https://youtu.be/4qnq7PIhb_k" rel="noopener" target="_blank">Ver Recap 2025 en YouTube ↗<span class="sr-only"> (se abre en otra pestaña)</span></a>
+
+              <div class="video" data-video="N__gnIpAPcs" data-video-titulo="Recap Interact2Hack 2026">
+                <img
+                  class="video-portada"
+                  src="img/fotos/26-012-1200.webp"
+                  srcset="img/fotos/26-012-800.webp 800w, img/fotos/26-012-1200.webp 1200w, img/fotos/26-012-1600.webp 1600w"
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                  alt=""
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <button class="video-boton" type="button">
+                  <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><circle cx="28" cy="28" r="26.8" /><path d="M24 21 35 28 24 35Z" /></svg>
+                  <span class="video-titulo">Recap 2026</span>
+                  <span class="video-texto">32 horas de innovación · se carga al hacer clic</span>
+                  <span class="sr-only">Reproducir el video Recap Interact2Hack 2026</span>
+                </button>
+              </div>
+              <a class="enlace-youtube" href="https://youtu.be/N__gnIpAPcs" rel="noopener" target="_blank">Ver Recap 2026 en YouTube ↗<span class="sr-only"> (se abre en otra pestaña)</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- FIN SECCIÓN: ediciones anteriores -->
+
+      <div class="cruce" aria-hidden="true"></div>
+
+      <!-- SECCIÓN: aliados -->
+      <!-- Aliados 2027: presentan NTT DATA, Supabase, Cursor y Grok. PROVISIONAL: logos y nivel del resto de empresas aliadas (por confirmar) -->
+      <section class="seccion aliados tramo" id="aliados" aria-labelledby="aliados-titulo">
+        <div class="contenedor">
+          <h2 class="aliados-titulo" id="aliados-titulo" data-aos="fade-up">Aliados</h2>
+          <p class="aviso">Muy pronto anunciaremos las empresas que plantean cada reto. En 2026 nos acompañaron DeUna como presentador, Netlife, North Highland, TECNOPOP, Alpina, DigiPower, IT Ahora, iShop y Khuna.</p>
+
+          <dl class="niveles">
+            <div class="nivel nivel--presenta" data-aos="fade-up">
+              <dt>Presentado por</dt>
+              <dd>
+                <span class="logo-aliado"><img
+                  class="logo-aliado--ntt"
+                  src="img/logos/aliados/ntt-data.png"
+                  alt="NTT DATA"
+                  width="412"
+                  height="85"
+                  loading="lazy"
+                  decoding="async"
+                /></span>
+                <span class="logo-aliado"><img
+                  class="logo-aliado--supabase"
+                  src="img/logos/aliados/supabase.png"
+                  alt="Supabase"
+                  width="640"
+                  height="125"
+                  loading="lazy"
+                  decoding="async"
+                /></span>
+                <span class="logo-aliado"><img
+                  class="logo-aliado--cursor"
+                  src="img/logos/aliados/cursor.png"
+                  alt="Cursor"
+                  width="640"
+                  height="153"
+                  loading="lazy"
+                  decoding="async"
+                /></span>
+                <span class="logo-aliado"><img
+                  class="logo-aliado--grok"
+                  src="img/logos/aliados/grok.png"
+                  alt="Grok"
+                  width="640"
+                  height="237"
+                  loading="lazy"
+                  decoding="async"
+                /></span>
+              </dd>
+            </div>
+            <!-- PROVISIONAL: faltan los otros dos niveles que pide el brief, «Aliados principales» y «Aliados».
+                 Se anunciarán cuando la organización los confirme. Para agregarlos, copia el bloque
+                 «Presentado por» (div.nivel con su dt y sus logos) aquí debajo y cambia el título y los logos. -->
+          </dl>
+        </div>
+      </section>
+      <!-- FIN SECCIÓN: aliados -->
+
+      <div class="cruce" aria-hidden="true"></div>
+
+      <!-- SECCIÓN: preguntas frecuentes -->
+      <!-- PROVISIONAL: textos de preguntas frecuentes, respuestas oficiales (por confirmar) -->
+      <section class="seccion preguntas tramo" id="preguntas" aria-labelledby="preguntas-titulo">
+        <div class="contenedor preguntas-rejilla">
+          <div class="preguntas-intro">
+            <p class="kicker" data-aos="fade-up">Preguntas frecuentes</p>
+            <div class="signos" aria-hidden="true">
+              <span>¿?</span>
+              <!-- Nooby piensa frente a los signos de pregunta -->
+              <img
+                class="nooby nooby--faq"
+                src="img/nooby/poses-ia/estaticas/webp/nooby-pensativo-360.webp"
+                alt=""
+                width="234"
+                height="360"
+                loading="lazy"
+              />
+            </div>
+            <h2 class="titulo-h2" id="preguntas-titulo" data-aos="fade-up">¿Y si nunca he programado?</h2>
+            <p class="aviso">¿Tu duda no está aquí? <a class="enlace-subrayado" href="#contacto">Escríbenos</a></p>
+          </div>
+
+          <div class="preguntas-grupos">
+            <h3 class="grupo-titulo">General</h3>
+            <details class="pregunta">
+              <summary>¿Qué es un hackathon?<span class="caja-signo" aria-hidden="true"></span></summary>
+              <p>Un evento en el que equipos crean, en poco tiempo, una solución a un reto real. En Interact2Hack son tres días con 32 horas de desarrollo, mentores de la industria y un pitch final ante el jurado.</p>
+            </details>
+            <details class="pregunta" open>
+              <summary>¿Necesito saber programar?<span class="caja-signo" aria-hidden="true"></span></summary>
+              <p>No. Interact2Hack no es un concurso de programación: los equipos combinan diseño, negocios, datos y desarrollo, y cada perfil aporta a la solución.</p>
+            </details>
+
+            <h3 class="grupo-titulo">Participación</h3>
+            <details class="pregunta">
+              <summary>¿Quién puede participar?<span class="caja-signo" aria-hidden="true"></span></summary>
+              <p>Estudiantes de colegio, universitarios y profesionales jóvenes. En 2026, dos de cada tres participantes venían de fuera de la USFQ.</p>
+            </details>
+            <details class="pregunta">
+              <summary>¿Cómo se forman los equipos?<span class="caja-signo" aria-hidden="true"></span></summary>
+              <p>Puedes inscribirte con tu equipo o llegar solo. Los equipos son de 4 a 5 personas y se forman el viernes 19, durante la apertura.</p>
+            </details>
+
+            <h3 class="grupo-titulo">Logística</h3>
+            <details class="pregunta">
+              <summary>¿Qué tengo que llevar?<span class="caja-signo" aria-hidden="true"></span></summary>
+              <p>Tu laptop con su cargador y las herramientas que usas a diario: Figma, Blender, tu editor de código o tu suite creativa.</p>
+            </details>
+            <details class="pregunta">
+              <summary>¿Qué pasa después del hackathon?<span class="caja-signo" aria-hidden="true"></span></summary>
+              <p>Las empresas aliadas buscan talento entre los participantes, y los trainee programs forman parte de los beneficios.</p>
+            </details>
+
+            <p class="aviso aviso--faq">Respuestas provisionales, basadas en la información publicada hasta ahora. La organización confirmará los detalles al abrir las inscripciones.</p>
+          </div>
+        </div>
+      </section>
+      <!-- FIN SECCIÓN: preguntas frecuentes -->
+    </main>
+
+    <!-- SECCIÓN: contacto y pie -->
+    <footer class="footer zona-oscura tramo" id="contacto" aria-labelledby="footer-titulo">
+      <div class="contenedor footer-rejilla">
+        <div class="footer-datos">
+          <a href="#inicio" class="footer-logo">
+            <img
+              src="img/logos/logo-i2h-3d-480.webp"
+              alt="Interact2Hack, volver al inicio"
+              width="480"
+              height="229"
+              loading="lazy"
+            />
+          </a>
+
+          <div class="footer-bloque">
+            <h2 class="kicker" id="footer-titulo">Interact2Hack 2027</h2>
+            <p>19–21 de febrero de 2027<br />Campus Cumbayá, USFQ · Quito<br />Early bird: 5–20 de enero</p>
+            <a href="#inscripcion" class="boton boton--secundario">Inscríbete</a>
+          </div>
+
+          <div class="footer-columnas">
+            <div class="footer-bloque">
+              <h3 class="kicker">Escríbenos</h3>
+              <!-- PROVISIONAL: cargo de Andrés Parra (por confirmar) -->
+              <p>Andrés Parra</p>
+              <a class="enlace-subrayado footer-correo" href="mailto:aparra@usfq.edu.ec">aparra@usfq.edu.ec</a>
+              <a class="enlace-subrayado footer-telefono" href="tel:+593998015940">099 801 5940</a>
+            </div>
+            <div class="footer-bloque">
+              <h3 class="kicker">Síguenos</h3>
+              <a class="enlace-icono" href="https://www.instagram.com/cocoausfq/" rel="noopener" target="_blank">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+                @cocoausfq<span class="sr-only"> en Instagram (se abre en otra pestaña)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-bloque footer-organizan">
+            <h3 class="kicker">Organizan</h3>
+            <div class="logos-organizan">
+              <img
+                src="img/logos/logo-usfq-mi.png"
+                alt="USFQ Medios Interactivos"
+                width="780"
+                height="130"
+                loading="lazy"
+              />
+              <img src="img/logos/logo-nestlab.png" alt="NESTLab" width="673" height="144" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="footer-legal">
+            <p>© 2027 Interact2Hack · Universidad San Francisco de Quito</p>
+            <!-- En celular «Volver arriba» va al final de la página; en tablet y escritorio aparece junto a «Esto apenas empieza». Por eso hay dos enlaces y el CSS muestra uno u otro. -->
+            <a href="#inicio" class="boton boton--secundario footer-arriba footer-arriba--movil">Volver arriba ↑</a>
+          </div>
+        </div>
+
+        <div class="footer-cierre">
+          <span class="footer-regla" aria-hidden="true"></span>
+          <p class="footer-frase" aria-hidden="true">
+            <span>Esto</span>
+            <span>apenas</span>
+            <span class="footer-empieza">empieza<i class="cursor-texto"></i></span>
+          </p>
+          <!-- Nooby sigue avanzando: esto apenas empieza -->
+          <img
+            class="nooby nooby--footer"
+            src="img/nooby/poses-ia/estaticas/webp/nooby-avanzando-640.webp"
+            alt=""
+            width="525"
+            height="640"
+            loading="lazy"
+          />
+          <a href="#inicio" class="boton boton--secundario footer-arriba footer-arriba--escritorio">Volver arriba ↑</a>
+        </div>
+      </div>
+    </footer>
+    <!-- FIN SECCIÓN: contacto y pie -->
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      /* Interacciones de la página: menú móvil, cuenta regresiva, estado de las fases,
+         pestañas del cronograma, carrusel, videos y animaciones. Todo va dentro de una función
+         que se ejecuta al cargar, para que nuestras variables no se mezclen con las de AOS. */
+      (function () {
+        "use strict";
+        const raiz = document.documentElement;
+        const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        /* ---------- Menú móvil: abre y cierra el menú (también se cierra con Escape) ---------- */
+        const header = document.querySelector("[data-header]");
+        const botonMenu = document.querySelector("[data-menu-boton]");
+        const textoMenu = document.querySelector("[data-menu-texto]");
+        const panel = document.querySelector("[data-menu]");
+        /* Mientras el menú está abierto, la página de atrás queda inerte: el tabulador no puede llegar a
+           enlaces que el menú está tapando, y los lectores de pantalla solo leen el menú. */
+        const fondo = [document.querySelector("main"), document.querySelector("footer")];
+        function fondoInerte(si) { fondo.forEach(function (el) { if (el) el.inert = si; }); }
+        function menuAbierto() { return header.classList.contains("abierto"); }
+        function cerrarMenu(devolverFoco) {
+          header.classList.remove("abierto");
+          document.body.classList.remove("sin-scroll");
+          fondoInerte(false);
+          botonMenu.setAttribute("aria-expanded", "false");
+          textoMenu.textContent = "Abrir menú";
+          if (devolverFoco) botonMenu.focus();
+        }
+        function abrirMenu() {
+          header.classList.add("abierto");
+          document.body.classList.add("sin-scroll");
+          fondoInerte(true);
+          botonMenu.setAttribute("aria-expanded", "true");
+          textoMenu.textContent = "Cerrar menú";
+          const primero = panel.querySelector("a");
+          if (primero) primero.focus();
+        }
+        botonMenu.addEventListener("click", function () {
+          if (menuAbierto()) cerrarMenu(false); else abrirMenu();
+        });
+        panel.addEventListener("click", function (e) {
+          if (e.target.closest("a")) cerrarMenu(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && menuAbierto()) cerrarMenu(true);
+        });
+        window.matchMedia("(min-width: 1180px)").addEventListener("change", function (e) {
+          if (e.matches) cerrarMenu(false);
+        });
+
+        /* ---------- Fechas del evento (hora de Ecuador, UTC−5) ----------
+           Fechas oficiales: early bird del 5 al 20 de enero, inscripciones generales desde el 21 de enero
+           y hackathon del 19 al 21 de febrero de 2027.
+           PROVISIONAL: horas de apertura y cierre (por confirmar). Por ahora suponemos que el early bird
+           cierra al terminar el 20 de enero y que el hackathon empieza a las 00:00 del 19.
+           Cuando la organización publique los horarios, solo hay que cambiar estas fechas. */
+        const F = {
+          abreEarly: new Date("2027-01-05T00:00:00-05:00"),
+          abreGenerales: new Date("2027-01-21T00:00:00-05:00"),
+          hackathon: new Date("2027-02-19T00:00:00-05:00"),
+          fin: new Date("2027-02-22T00:00:00-05:00")
+        };
+        function faseActual(ahora) {
+          if (ahora < F.abreEarly) return 0;      /* antes de abrir inscripciones */
+          if (ahora < F.abreGenerales) return 1;  /* early bird */
+          if (ahora < F.hackathon) return 2;      /* generales */
+          if (ahora < F.fin) return 3;            /* hackathon en curso */
+          return 4;                               /* edición terminada */
+        }
+
+        /* ---------- Cuenta regresiva: cuenta hacia la siguiente fecha importante y nunca se queda en cero ---------- */
+        const cuenta = document.querySelector("[data-cuenta]");
+        const cTitulo = cuenta.querySelector("[data-cuenta-titulo]");
+        const cNumeros = cuenta.querySelector("[data-cuenta-numeros]");
+        const cNota = cuenta.querySelector("[data-cuenta-nota]");
+        const cD = cuenta.querySelector("[data-cuenta-d]");
+        const cH = cuenta.querySelector("[data-cuenta-h]");
+        const cM = cuenta.querySelector("[data-cuenta-m]");
+        const cS = cuenta.querySelector("[data-cuenta-s]");
+        function dos(n) { return n < 10 ? "0" + n : String(n); }
+        function actualizarCuenta() {
+          const ahora = new Date();
+          const fase = faseActual(ahora);
+          let objetivo = null;
+          if (fase === 0) { objetivo = F.abreEarly; cTitulo.textContent = "Abre el early bird · 5 ene"; cNota.textContent = "Early bird: 5–20 de enero de 2027"; }
+          else if (fase === 1) { objetivo = F.abreGenerales; cTitulo.textContent = "Cierra el early bird · 20 ene"; cNota.textContent = "Después: inscripciones generales desde el 21 de enero"; }
+          else if (fase === 2) { objetivo = F.hackathon; cTitulo.textContent = "Empieza el hackathon · 19 feb"; cNota.textContent = "Inscripciones generales abiertas"; }
+          else if (fase === 3) { cTitulo.textContent = "El hackathon está en curso"; cNota.textContent = "19–21 de febrero de 2027 · Campus Cumbayá"; }
+          else { cTitulo.textContent = "Interact2Hack 2027 terminó"; cNota.textContent = "Gracias por ser parte de la tercera edición"; }
+
+          if (!objetivo) { cNumeros.hidden = true; return false; }
+          cNumeros.hidden = false;
+          const resto = Math.max(0, Math.floor((objetivo - ahora) / 1000));
+          const d = Math.floor(resto / 86400);
+          const h = Math.floor((resto % 86400) / 3600);
+          const m = Math.floor((resto % 3600) / 60);
+          const s = resto % 60;
+          cD.textContent = dos(d); cH.textContent = dos(h); cM.textContent = dos(m); cS.textContent = dos(s);
+          cNumeros.setAttribute("aria-label", "Faltan " + d + " días, " + h + " horas y " + m + " minutos");
+          return true;
+        }
+        /* ---------- Estado de las fases: según la fecha cambia el texto del botón y de los avisos, y se marca la fase actual ---------- */
+        const cta = document.querySelector("[data-cta-inscripcion]");
+        const cierre = document.querySelector("[data-cierre]");
+        const avisoEnlace = document.getElementById("aviso-enlace");
+        /* Guardamos los textos que vienen en el HTML para poder volver a usarlos */
+        const textoCta = cta.textContent;
+        const textoCierre = cierre.textContent;
+        const textoAviso = avisoEnlace ? avisoEnlace.textContent : "";
+
+        /* Fase que se marca en el cronograma (1 a 4). Antes de abrir las inscripciones marcamos el early bird
+           como «Próximo», y el domingo 21 pasamos a «Pitch y premiación». */
+        function etapa(ahora) {
+          const fase = faseActual(ahora);
+          if (fase === 0) return 1;
+          if (fase === 3 && ahora >= new Date("2027-02-21T00:00:00-05:00")) return 4;
+          return Math.min(fase, 4);
+        }
+
+        function pintarFase(ahora) {
+          const fase = faseActual(ahora);
+          cta.textContent = fase >= 3 ? "Inscripciones cerradas" : fase === 2 ? "Inscríbete" : textoCta;
+          if (fase >= 3) cta.setAttribute("aria-disabled", "true");
+          else cta.removeAttribute("aria-disabled");
+          cierre.textContent = fase === 2 ? "Inscripciones generales abiertas" : textoCierre;
+          cierre.hidden = fase >= 3;
+          /* PROVISIONAL: mientras no tengamos el enlace real, el aviso explica qué pasa con el botón */
+          if (avisoEnlace) {
+            avisoEnlace.textContent = fase === 0 ? textoAviso : "El enlace al formulario se publicará en esta página muy pronto.";
+            avisoEnlace.hidden = fase >= 3;
+          }
+          const marca = etapa(ahora);
+          Array.prototype.forEach.call(document.querySelectorAll("[data-estado-fase]"), function (e) {
+            e.textContent = fase < 4 && Number(e.getAttribute("data-estado-fase")) === marca ? (fase === 0 ? "Próximo" : "Estás aquí") : "";
+          });
+        }
+
+        /* ---------- Pestañas del cronograma: también se usan con el teclado (flechas, Inicio y Fin) ---------- */
+        const pestanas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        let elegidaPorUsuario = false; /* si el usuario ya eligió una pestaña, no se la cambiamos */
+        function activar(i, foco) {
+          pestanas.forEach(function (p, j) {
+            const activa = i === j;
+            p.setAttribute("aria-selected", activa ? "true" : "false");
+            p.tabIndex = activa ? 0 : -1;
+            document.getElementById(p.getAttribute("aria-controls")).hidden = !activa;
+          });
+          if (foco) pestanas[i].focus();
+        }
+        pestanas.forEach(function (p, i) {
+          p.addEventListener("click", function () { elegidaPorUsuario = true; activar(i, false); });
+          p.addEventListener("keydown", function (e) {
+            const n = pestanas.length;
+            let destino = null;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") destino = (i + 1) % n;
+            if (e.key === "ArrowLeft" || e.key === "ArrowUp") destino = (i - 1 + n) % n;
+            if (e.key === "Home") destino = 0;
+            if (e.key === "End") destino = n - 1;
+            if (destino !== null) { e.preventDefault(); elegidaPorUsuario = true; activar(destino, true); }
+          });
+        });
+
+        /* Cada segundo actualizamos la cuenta regresiva. Si cambió la fase, también cambian el botón,
+           los avisos y la marca del cronograma, sin recargar la página. La pestaña abierta solo cambia
+           si el usuario no eligió otra; nunca movemos el foco ni el scroll. */
+        let ultimaFase = null, ultimaEtapa = null;
+        function revisarFase() {
+          const ahora = new Date();
+          const fase = faseActual(ahora), marca = etapa(ahora);
+          if (fase === ultimaFase && marca === ultimaEtapa) return fase;
+          ultimaFase = fase;
+          ultimaEtapa = marca;
+          pintarFase(ahora);
+          if (!elegidaPorUsuario) activar(marca - 1, false);
+          return fase;
+        }
+        actualizarCuenta();
+        revisarFase();
+        const reloj = setInterval(function () {
+          actualizarCuenta();
+          if (revisarFase() === 4) clearInterval(reloj); /* cuando la edición terminó, ya no hay nada que actualizar */
+        }, 1000);
+
+        /* En iPhone, Safari solo muestra el estado :active al tocar si la página escucha los toques.
+           Con esto el botón también se pone lima en celular. */
+        document.addEventListener("touchstart", function () {}, { passive: true });
+
+        /* ---------- Carrusel manual: avanza con las flechas, el teclado o deslizando (nunca se mueve solo) ---------- */
+        const pista = document.querySelector("[data-carrusel-pista]");
+        const fotos = Array.prototype.slice.call(pista.children);
+        const estadoCarrusel = document.querySelector("[data-carrusel-estado]");
+        const puntos = document.querySelector("[data-carrusel-puntos]");
+        let actual = 0;
+        fotos.forEach(function () { puntos.appendChild(document.createElement("i")); });
+        function pintarEstado() {
+          estadoCarrusel.textContent = (actual + 1) + " / " + fotos.length + " · " + fotos[actual].getAttribute("data-pie");
+          Array.prototype.forEach.call(puntos.children, function (p, i) { p.classList.toggle("activo", i === actual); });
+        }
+        function irA(i) {
+          actual = (i + fotos.length) % fotos.length;
+          pista.scrollTo({ left: fotos[actual].offsetLeft - pista.offsetLeft, behavior: reducir.matches ? "auto" : "smooth" });
+          pintarEstado();
+        }
+        document.querySelector("[data-carrusel-anterior]").addEventListener("click", function () { irA(actual - 1); });
+        document.querySelector("[data-carrusel-siguiente]").addEventListener("click", function () { irA(actual + 1); });
+        pista.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") { e.preventDefault(); irA(actual + 1); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); irA(actual - 1); }
+        });
+        /* Cuando el usuario desliza el carrusel con el dedo, esperamos a que termine para actualizar el número de la foto */
+        let esperaScroll;
+        pista.addEventListener("scroll", function () {
+          clearTimeout(esperaScroll);
+          esperaScroll = setTimeout(function () {
+            const i = Math.round(pista.scrollLeft / pista.clientWidth);
+            if (i !== actual && fotos[i]) { actual = i; pintarEstado(); }
+          }, 120);
+        }, { passive: true });
+        pintarEstado();
+
+        /* ---------- Videos de YouTube: se cargan solo al hacer clic, para que la página cargue más rápido ---------- */
+        Array.prototype.forEach.call(document.querySelectorAll("[data-video]"), function (caja) {
+          caja.querySelector(".video-boton").addEventListener("click", function () {
+            /* Si la página se abre como archivo (file://), YouTube muestra el error 153 porque no sabe desde
+               qué sitio se pide el video. En ese caso abrimos el video en YouTube; si la página está en un
+               servidor (HTTP o HTTPS), el video se muestra aquí mismo. */
+            if (!/^https?:$/.test(location.protocol)) {
+              window.open("https://www.youtube.com/watch?v=" + caja.getAttribute("data-video"), "_blank", "noopener");
+              return;
+            }
+            const iframe = document.createElement("iframe");
+            iframe.src = "https://www.youtube-nocookie.com/embed/" + caja.getAttribute("data-video") + "?autoplay=1&rel=0";
+            iframe.title = caja.getAttribute("data-video-titulo");
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            caja.innerHTML = "";
+            caja.appendChild(iframe);
+            caja.classList.add("cargado");
+            iframe.focus();
+          });
+        });
+
+        /* ---------- Cambia el texto de cada reto entre «Ver reto» y «Cerrar» ---------- */
+        Array.prototype.forEach.call(document.querySelectorAll(".reto"), function (reto) {
+          const texto = reto.querySelector(".reto-accion-texto");
+          function pintar() { texto.textContent = reto.open ? "Cerrar" : "Ver reto"; }
+          reto.addEventListener("toggle", pintar);
+          pintar();
+        });
+
+        /* ---------- Caminito «Modo edición» ----------
+           El cursor del hero baja junto con el scroll y se detiene en varias «estaciones», en el orden de la página:
+             · tacha «No es un concurso de programación» y resalta «soluciones reales»;
+             · hace clic en Nooby programando (teclea y parpadea) y en Nooby con llamas (salen chispas);
+             · selecciona el «5» de LOS 5 RETOS y Nooby se voltea con su lupa;
+             · escribe en «Tu nombre» del pase y selecciona el botón de early bird, que Nooby señala;
+             · hace clic en el álbum del 247;
+             · termina convertido en el cursor de texto de «ESTO APENAS EMPIEZA» y Nooby da un paso adelante.
+           Además, Nooby pensativo reacciona al abrir una pregunta y Nooby con mapa al cambiar de fase.
+           Las posiciones se recalculan cuando cambia el alto de la página. Es solo decorativo: aria-hidden y sin clics reales.
+           Con «reducir movimiento» solo se ven los estados finales, y sin JavaScript todo se ve en su versión estática. */
+        (function () {
+          const deco = document.querySelector(".cursor-deco");
+          const tachado = document.querySelector(".tachado-texto");
+          const titulo = document.querySelector(".definicion-titulo");
+          const marca = document.querySelector(".definicion-titulo mark");
+          const pase = document.querySelector(".pase");
+          const paseNombre = document.querySelector(".pase-nombre");
+          const paseNooby = document.querySelector(".pase-nooby");
+          const botonEarly = document.querySelector(".inscripcion-pie [data-cta-inscripcion]");
+          const finCaret = document.querySelector(".footer-empieza .cursor-texto");
+          const cierre = document.querySelector(".footer-cierre");
+          const retosTitulo = document.getElementById("retos-titulo");
+          const noobyRetos = document.querySelector(".nooby--retos");
+          const codigo = document.querySelector("[data-nooby-codigo]");
+          const llamas = document.querySelector(".nooby--llamas");
+          const album = document.querySelector(".nooby--album");
+          const noobyFaq = document.querySelector(".nooby--faq");
+          const noobyFooter = document.querySelector(".nooby--footer");
+          const noobyMapa = document.querySelector(".nooby--mapa");
+          const muestra = document.querySelector(".seccion > .contenedor");
+          if (!deco || !tachado || !marca || !pase || !paseNombre || !finCaret || !cierre || !muestra || !window.ResizeObserver) return;
+
+          const FOCO = 0.62;      /* el cursor llega a cada estación cuando esta pasa por el 62 % de la altura de la pantalla */
+          const PAUSA = 110;      /* cuántos px de scroll se queda quieto el cursor en cada clic */
+          const CURVA = "cubic-bezier(0.23, 1, 0.32, 1)";
+          const VAIVEN = "cubic-bezier(0.77, 0, 0.175, 1)";
+
+          raiz.classList.add("caminito-on");
+          const capa = document.createElement("div");
+          capa.className = "caminito";
+          capa.setAttribute("aria-hidden", "true");
+          function flecha(clase) {
+            const caja = document.createElement("span");
+            caja.className = clase;
+            const i = document.createElement("img");
+            i.alt = "";
+            i.src = deco.getAttribute("src");
+            i.setAttribute("width", deco.getAttribute("width")); /* mismo tamaño que el cursor del hero (105 × 99) */
+            i.setAttribute("height", deco.getAttribute("height"));
+            caja.appendChild(i);
+            capa.appendChild(caja);
+            return caja;
+          }
+          const fantasmas = [flecha("cam-fantasma"), flecha("cam-fantasma"), flecha("cam-fantasma")];
+          const cursor = flecha("cam-cursor");
+          const punta = cursor.firstChild;
+          function seleccion(extra) {
+            const s = document.createElement("span");
+            s.className = "cam-seleccion" + (extra ? " " + extra : "");
+            s.innerHTML = "<i></i><i></i><i></i><i></i>";
+            capa.appendChild(s);
+            return s;
+          }
+          const selCinco = seleccion();
+          const selEarly = seleccion("cam-seleccion--tinta");
+          document.body.appendChild(capa);
+
+          const caretPase = document.createElement("i");
+          caretPase.className = "cam-caret";
+          caretPase.setAttribute("aria-hidden", "true");
+          paseNombre.appendChild(caretPase);
+
+          /* El cursor que baja aparece cuando termina la animación de entrada del hero, en el mismo lugar */
+          let listo = false;
+          function tomarRelevo() {
+            if (listo) return;
+            listo = true;
+            raiz.classList.add("caminito-listo");
+            pedir();
+          }
+          deco.addEventListener("animationend", tomarRelevo);
+          setTimeout(tomarRelevo, 1600);
+
+          function limitar(v, a, b) { return v < a ? a : v > b ? b : v; }
+          function suave(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+          function mezcla(a, b, t) { return a + (b - a) * t; }
+          function azar(a, b) { return a + Math.random() * (b - a); }
+          /* Posición de un elemento en la página sin contar sus transformaciones
+             (AOS mueve 32 px los elementos que todavía no aparecen) */
+          function caja(n) {
+            let x = 0, y = 0, e = n;
+            while (e) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+            return { x: x, y: y, w: n.offsetWidth, h: n.offsetHeight };
+          }
+          function desfase(ancla) {
+            const r = ancla.getBoundingClientRect(), c = caja(ancla);
+            return { x: r.left + window.scrollX - c.x, y: r.top + window.scrollY - c.y };
+          }
+          function rectDoc(r, d) {
+            return { x: r.left + window.scrollX - d.x, y: r.top + window.scrollY - d.y, w: r.width, h: r.height };
+          }
+          function renglones(el, ancla) {
+            const d = desfase(ancla), lista = [];
+            Array.prototype.forEach.call(el.getClientRects(), function (r) {
+              if (r.width > 1) lista.push({ x0: r.left + window.scrollX - d.x, x1: r.right + window.scrollX - d.x, y: r.top + window.scrollY - d.y, h: r.height });
+            });
+            return lista;
+          }
+          function punto(el, ancla, fx, fy) {
+            const r = rectDoc(el.getBoundingClientRect(), desfase(ancla));
+            return { x: r.x + r.w * fx, y: r.y + r.h * fy };
+          }
+          function largo(lista) { return lista.reduce(function (s, r) { return s + r.x1 - r.x0; }, 0); }
+          function enRenglones(lista, d, fy) {
+            for (let i = 0; i < lista.length; i++) {
+              const r = lista[i], w = r.x1 - r.x0;
+              if (d <= w || i === lista.length - 1) return { x: r.x0 + limitar(d, 0, w), y: r.y + r.h * fy };
+              d -= w;
+            }
+          }
+          function visible(el) { return el && el.offsetWidth > 0; }
+          function colocar(sel, r, margen) {
+            sel.style.left = r.x - margen + "px";
+            sel.style.top = r.y - margen + "px";
+            sel.style.width = r.w + margen * 2 + "px";
+            sel.style.height = r.h + margen * 2 + "px";
+          }
+          const reduce = function () { return reducir.matches; };
+          function animar(el, cuadros, opciones) {
+            if (!el || !el.animate || reduce()) return null;
+            if (el._anim) el._anim.cancel(); /* si llega una animación nueva, cancela la anterior para que no se acumulen */
+            el._anim = el.animate(cuadros, opciones);
+            return el._anim;
+          }
+          /* para clics o flechas repetidas: si la animación anterior sigue, la dejamos terminar para evitar saltos */
+          function reaccionar(el, cuadros, opciones) {
+            if (el && el._anim && el._anim.playState === "running") return el._anim;
+            return animar(el, cuadros, opciones);
+          }
+          function clic() {
+            animar(punta, [{ transform: "scale(1)" }, { transform: "scale(0.82)", offset: 0.35 }, { transform: "scale(1)" }], { duration: 280, easing: CURVA });
+          }
+
+          /* ---------- Escena: Nooby programando (noche de código) ---------- */
+          const escenaCodigo = (function () {
+            if (!codigo) return null;
+            const b = codigo.querySelector(".nooby-codigo-b");
+            const medio = codigo.querySelector('[data-ojos="medio"]');
+            const cerrados = codigo.querySelector('[data-ojos="cerrados"]');
+            let cargado = false, activo = false, enVista = false, tTecleo = 0, tParpadeo = 0;
+            function cargar() {
+              if (cargado) return;
+              cargado = true;
+              [b, medio, cerrados].forEach(function (i) { i.src = i.getAttribute("data-src"); });
+            }
+            function ver(el, si) { if (si) el.setAttribute("data-ver", ""); else el.removeAttribute("data-ver"); }
+            /* Nooby teclea en ráfagas de 4 a 9 teclas, con pausas de medio segundo a 1,4 s, para que parezca natural */
+            function rafaga() {
+              if (!activo || !enVista || reduce()) return;
+              const teclas = Math.round(azar(4, 9));
+              let n = 0;
+              (function tecla() {
+                if (!activo || !enVista || reduce()) { ver(b, false); return; }
+                ver(b, n % 2 === 0);
+                n++;
+                if (n < teclas * 2) tTecleo = setTimeout(tecla, azar(110, 170) / 2);
+                else { ver(b, false); tTecleo = setTimeout(rafaga, azar(500, 1400)); }
+              })();
+            }
+            /* Parpadeo: ojos abiertos, medio cerrados, cerrados y otra vez medio cerrados. Se repite cada 2,8 a 6,5 s. */
+            function parpadear() {
+              if (!activo || !enVista || reduce()) return;
+              ver(medio, true);
+              setTimeout(function () { ver(medio, false); ver(cerrados, true); }, 50);
+              setTimeout(function () { ver(cerrados, false); ver(medio, true); }, 120);
+              setTimeout(function () { ver(medio, false); }, 170);
+              tParpadeo = setTimeout(parpadear, azar(2800, 6500));
+            }
+            function arrancar() {
+              clearTimeout(tTecleo); clearTimeout(tParpadeo);
+              [b, medio, cerrados].forEach(function (i) { ver(i, false); }); /* vuelve a la pose base */
+              if (!activo || !enVista || reduce()) return;
+              rafaga();
+              tParpadeo = setTimeout(parpadear, azar(900, 2000));
+            }
+            if ("IntersectionObserver" in window) {
+              new IntersectionObserver(function (e) {
+                if (e[0].isIntersecting) cargar();
+                const antes = enVista;
+                enVista = e[0].isIntersecting;
+                if (enVista !== antes) arrancar(); /* si Nooby no está en pantalla, detenemos los temporizadores para no gastar recursos */
+              }, { rootMargin: "300px 0px" }).observe(codigo);
+            } else { cargar(); enVista = true; }
+            /* Si el usuario activa «reducir movimiento» con la página abierta, Nooby deja de teclear y parpadear */
+            reducir.addEventListener("change", arrancar);
+            return {
+              el: codigo,
+              activar: function () {
+                cargar();
+                if (activo) return;
+                activo = true;
+                /* al despertar da un pequeño salto y empieza a teclear */
+                animar(codigo, [{ transform: "translateY(0)" }, { transform: "translateY(-6%)", offset: 0.4 }, { transform: "translateY(0)" }], { duration: 420, easing: CURVA });
+                arrancar();
+              }
+            };
+          })();
+
+          /* ---------- Escena: llamas de Nooby (domingo) ---------- */
+          const escenaFuego = (function () {
+            if (!llamas) return null;
+            const brillo = llamas.cloneNode(false);
+            brillo.classList.add("nooby--llamas-brillo");
+            llamas.parentNode.insertBefore(brillo, llamas.nextSibling);
+            const chispas = document.createElement("span");
+            chispas.className = "chispas";
+            chispas.setAttribute("aria-hidden", "true");
+            for (let i = 0; i < 9; i++) chispas.appendChild(document.createElement("i"));
+            llamas.parentNode.appendChild(chispas);
+            return {
+              el: llamas,
+              activar: function () {
+                if (reduce()) return;
+                brillo.style.left = llamas.offsetLeft + "px";
+                brillo.style.top = llamas.offsetTop + "px";
+                brillo.style.width = llamas.offsetWidth + "px";
+                brillo.style.right = "auto";
+                /* Las llamas crecen desde la base y titilan; el centro está tapado con una máscara, así Nooby no se deforma */
+                animar(brillo, [
+                  { opacity: 0, transform: "scale(1)" },
+                  { opacity: 1, transform: "scale(1.1)", offset: 0.2 },
+                  { opacity: 0.85, transform: "scale(1.06, 1.12)", offset: 0.38 },
+                  { opacity: 1, transform: "scale(1.12, 1.16)", offset: 0.56 },
+                  { opacity: 0.8, transform: "scale(1.07, 1.1)", offset: 0.74 },
+                  { opacity: 0, transform: "scale(1)" }
+                ], { duration: 1800, easing: "ease-in-out" });
+                chispas.style.left = llamas.offsetLeft + "px";
+                chispas.style.top = llamas.offsetTop + "px";
+                chispas.style.width = llamas.offsetWidth + "px";
+                chispas.style.height = llamas.offsetHeight + "px";
+                const w = llamas.offsetWidth;
+                /* En celular Nooby está sentado encima del «21», justo debajo del texto del sábado, así que las
+                   chispas suben menos para no taparlo. En tablet y escritorio hay más espacio y suben más alto. */
+                const enFila = document.documentElement.clientWidth < 768;
+                const subeMin = enFila ? 0.3 : 0.5, subeMax = enFila ? 0.65 : 1.05;
+                Array.prototype.forEach.call(chispas.children, function (c, k) {
+                  const dx = azar(-0.45, 0.45) * w, dy = -azar(subeMin, subeMax) * w, giro = azar(-120, 120);
+                  animar(c, [
+                    { opacity: 0, transform: "translate(0, 0) rotate(0deg)" },
+                    { opacity: 1, transform: "translate(" + dx * 0.25 + "px," + dy * 0.2 + "px) rotate(" + giro * 0.3 + "deg)", offset: 0.18 },
+                    { opacity: 0, transform: "translate(" + dx + "px," + dy + "px) rotate(" + giro + "deg)" }
+                  ], { duration: azar(800, 1250), delay: 180 + k * azar(40, 90), easing: CURVA, fill: "backwards" });
+                });
+              }
+            };
+          })();
+
+          /* ---------- Escena: Nooby investiga LOS 5 RETOS ---------- */
+          let mirando = false;
+          function girarRetos(si) {
+            if (!noobyRetos || si === mirando) return;
+            mirando = si;
+            /* se voltea con un saltito: deja de mirar hacia afuera y mira el título (y al revés al subir) */
+            const desde = si ? "scaleX(1)" : "scaleX(-1)", hasta = si ? "scaleX(-1)" : "scaleX(1)";
+            noobyRetos.classList.toggle("mira", si);
+            animar(noobyRetos, [
+              { transform: desde + " translateY(0)" },
+              { transform: "scaleX(0.08) translateY(-7%)", offset: 0.45 },
+              { transform: hasta + " translateY(0)" }
+            ], { duration: 460, easing: VAIVEN });
+          }
+
+          /* ---------- Escena: Nooby señala el botón de early bird ----------
+               Cuando el cursor selecciona el botón, Nooby lo señala dos veces. */
+          function senalar(si) {
+            if (!si) return;
+            /* dos movimientos iguales: ponemos la curva en cada tramo; con una sola curva para todo,
+               el segundo movimiento se vería más lento */
+            animar(paseNooby, [
+              { transform: "translate(0, 0) rotate(0deg)", easing: VAIVEN },
+              { transform: "translate(3%, 4%) rotate(4deg)", offset: 0.25, easing: VAIVEN },
+              { transform: "translate(0, 0) rotate(0deg)", offset: 0.5, easing: VAIVEN },
+              { transform: "translate(3%, 4%) rotate(4deg)", offset: 0.75, easing: VAIVEN },
+              { transform: "translate(0, 0) rotate(0deg)" }
+            ], { duration: 600 });
+          }
+
+          /* ---------- Preguntas frecuentes: Nooby pensativo inclina la cabeza cuando abres una pregunta ---------- */
+          if (noobyFaq) {
+            /* la primera pregunta viene abierta y eso también dispara el evento al cargar; por eso solo
+               reaccionamos cuando el usuario ya tocó la página o usó el teclado */
+            let interactuo = false;
+            ["pointerdown", "keydown"].forEach(function (ev) { document.addEventListener(ev, function () { interactuo = true; }, { once: true, capture: true }); });
+            document.addEventListener("toggle", function (e) {
+              if (!interactuo || !e.target.matches || !e.target.matches(".pregunta") || !e.target.open) return;
+              reaccionar(noobyFaq, [
+                { transform: "scaleX(-1) translateY(0) rotate(0deg)" },
+                { transform: "scaleX(-1) translateY(-3%) rotate(5deg)", offset: 0.45 },
+                { transform: "scaleX(-1) translateY(0) rotate(0deg)" }
+              ], { duration: 520, easing: VAIVEN });
+            }, true); /* el evento toggle no sube a los elementos padres, así que lo escuchamos en la fase de captura (true) */
+          }
+
+          /* ---------- Cronograma: Nooby revisa su mapa cuando cambias de fase ---------- */
+          const fasesLista = document.querySelector(".fases-lista");
+          if (noobyMapa && fasesLista && window.MutationObserver) {
+            let mapaPendiente = false;
+            new MutationObserver(function () {
+              if (mapaPendiente) return; /* al cambiar de pestaña cambian dos botones a la vez; así Nooby reacciona una sola vez */
+              mapaPendiente = true;
+              requestAnimationFrame(function () {
+                mapaPendiente = false;
+                reaccionar(noobyMapa, [
+                  { transform: "scaleX(-1) translateY(0) rotate(0deg)" },
+                  { transform: "scaleX(-1) translateY(-4%) rotate(-4deg)", offset: 0.4 },
+                  { transform: "scaleX(-1) translateY(0) rotate(0deg)" }
+                ], { duration: 480, easing: VAIVEN });
+              });
+            }).observe(fasesLista, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
+          }
+
+          /* ---------- Pie: cuando el cursor se convierte en el cursor de texto de EMPIEZA, Nooby da un paso adelante ---------- */
+          let adelante = false;
+          function darPaso(si) {
+            if (!noobyFooter || si === adelante) return;
+            adelante = si;
+            if (si) {
+              animar(noobyFooter, [
+                { transform: "translate(0, 0) rotate(0deg)" },
+                { transform: "translate(3%, -6%) rotate(3deg)", offset: 0.45 },
+                { transform: "translate(6%, 0) rotate(0deg)" }
+              ], { duration: 560, easing: VAIVEN, fill: "forwards" });
+            } else {
+              animar(noobyFooter, [
+                { transform: "translate(6%, 0) rotate(0deg)" },
+                { transform: "translate(0, 0) rotate(0deg)" }
+              ], { duration: 260, easing: CURVA });
+            }
+          }
+
+          /* ---------- Escena: Nooby con su álbum (Ediciones) ---------- */
+          function hojear() {
+            animar(album, [
+              { transform: "rotate(0deg) translateY(0)" },
+              { transform: "rotate(-7deg) translateY(-8%)", offset: 0.35 },
+              { transform: "rotate(3deg) translateY(0)", offset: 0.7 },
+              { transform: "rotate(0deg) translateY(0)" }
+            ], { duration: 520, easing: CURVA });
+          }
+
+          if (album && estadoCarrusel && window.MutationObserver) {
+            /* Nooby también reacciona cuando cambias de foto en el carrusel */
+            new MutationObserver(hojear).observe(estadoCarrusel, { childList: true, characterData: true, subtree: true });
+          }
+
+          /* ---------- Recorrido: calcula dónde está cada estación según el orden de la página ---------- */
+          let m = null;
+          function construir() {
+            const W = document.documentElement.clientWidth, vh = window.innerHeight;
+            const alto = document.body.offsetHeight;
+            capa.style.height = alto + "px";
+
+            const cd = caja(deco);
+            const tam = cd.w || 96;
+            const base = W < 768 ? 24 : 30;
+            [cursor].concat(fantasmas).forEach(function (i) { i.style.width = tam + "px"; });
+
+            const T = renglones(tachado, titulo), M = renglones(marca, titulo);
+            if (!T.length || !M.length) { m = null; return; }
+
+            const cs = getComputedStyle(muestra);
+            const izq = caja(muestra).x + parseFloat(cs.paddingLeft);
+            const carril = izq - base - 18 >= 10 ? { L: izq - base - 18, R: W - izq + 18 } : null;
+
+            const est = [];
+            est.push({ tipo: "trazo", y: T[0].y, lista: T, fy: 0.58, total: largo(T), el: tachado });
+            est.push({ tipo: "trazo", y: M[0].y, lista: M, fy: 0.7, total: largo(M), el: marca });
+            if (escenaCodigo && visible(codigo)) {
+              est.push({ tipo: "clic", P: punto(codigo, codigo.closest(".dia"), 0.58, 0.72), accion: escenaCodigo.activar });
+            }
+            if (escenaFuego && visible(llamas)) {
+              /* En celular Nooby es pequeño (64 px), así que el clic va más arriba, entre las antenas, para no taparle los ojos */
+              est.push({ tipo: "clic", P: W < 768 ? punto(llamas, llamas.closest(".dia"), 0.42, 0.24) : punto(llamas, llamas.closest(".dia"), 0.36, 0.42), accion: escenaFuego.activar });
+            }
+            if (retosTitulo && retosTitulo.firstChild && retosTitulo.firstChild.nodeType === 3) {
+              const rango = document.createRange();
+              rango.setStart(retosTitulo.firstChild, 4);
+              rango.setEnd(retosTitulo.firstChild, 5);
+              let r5 = rectDoc(rango.getBoundingClientRect(), desfase(retosTitulo));
+              /* ajustamos la selección para que abrace bien el «5», que tiene poco espacio arriba y abajo */
+              r5 = { x: r5.x, y: r5.y + r5.h * 0.14, w: r5.w, h: r5.h * 0.7 };
+              est.push({ tipo: "seleccion", P: { x: r5.x + r5.w * 0.82, y: r5.y + r5.h * 0.9 }, sel: selCinco, rect: r5, estado: girarRetos });
+            }
+            est.push({ tipo: "caret", P: punto(caretPase, pase, 0.5, 0.8), caret: caretPase });
+            if (botonEarly && visible(botonEarly)) {
+              const rb = rectDoc(botonEarly.getBoundingClientRect(), { x: 0, y: 0 });
+              est.push({ tipo: "seleccion", P: { x: rb.x + rb.w - 22, y: rb.y + rb.h - 14 }, sel: selEarly, rect: rb, estado: senalar });
+            }
+            if (album && visible(album)) {
+              est.push({ tipo: "clic", P: punto(album, album.closest(".cifra-foto"), 0.5, 0.45), accion: hojear });
+            }
+            est.push({ tipo: "fin", P: punto(finCaret, cierre, 0.5, 0.85) });
+
+            /* Ordenamos las estaciones como aparecen en la página y calculamos en qué punto del scroll
+               empieza y termina cada una */
+            est.forEach(function (e) { e.yo = e.tipo === "trazo" ? e.lista[0].y + e.lista[0].h * e.fy : e.P.y; });
+            est.sort(function (a, b) { return a.yo - b.yo; });
+            const f0 = vh * FOCO, fMax = alto - vh + vh * FOCO - 2;
+            let prev = f0 + 80;
+            est.forEach(function (e, i) {
+              const resto = est.length - i;
+              e.ini = Math.max(e.yo, prev + 60);
+              if (e.tipo === "fin") e.ini = limitar(e.yo, prev + 60, Math.max(prev + 60, fMax - 40));
+              e.fin = e.ini + (e.tipo === "trazo" ? limitar(e.total * 0.35, 120, vh * 0.25) : e.tipo === "fin" ? 40 : PAUSA);
+              e.A = e.tipo === "trazo" ? enRenglones(e.lista, 0, e.fy) : e.P;
+              e.B = e.tipo === "trazo" ? enRenglones(e.lista, e.total, e.fy) : e.P;
+              e.dispara = e.ini + (e.fin - e.ini) * 0.4;
+              if (e.sel) colocar(e.sel, e.rect, 6);
+              prev = e.fin;
+            });
+
+            m = { W: W, tam: tam, s1: base / tam, A: { x: cd.x, y: cd.y }, est: est, f0: f0, carril: carril, vh: vh };
+          }
+
+          function viajar(A, B, s) {
+            const y = mezcla(A.y, B.y, s);
+            let x, op = 1;
+            if (m.carril) {
+              const lado = (A.x + B.x) / 2 < m.W / 2 ? m.carril.L : m.carril.R;
+              if (s < 0.22) x = mezcla(A.x, lado, suave(s / 0.22));
+              else if (s > 0.78) x = mezcla(lado, B.x, suave((s - 0.78) / 0.22));
+              else x = lado;
+            } else {
+              x = mezcla(A.x, B.x, suave(s));
+              op = s < 0.15 ? 1 - s / 0.15 : s > 0.85 ? (s - 0.85) / 0.15 : 0;
+            }
+            return { x: x, y: y, op: op };
+          }
+
+          function estado(f) {
+            const est = m.est, e = { s: m.s1, op: 1 };
+            let v = null, anterior = { x: m.A.x, y: m.A.y }, fAnt = m.f0;
+            for (let i = 0; i < est.length; i++) {
+              const k = est[i];
+              if (f < k.ini) {
+                const s = limitar((f - fAnt) / (k.ini - fAnt), 0, 1);
+                v = viajar(anterior, k.A, s);
+                if (i === 0) e.s = mezcla(1, m.s1, suave(limitar(s / 0.3, 0, 1)));
+                break;
+              }
+              if (f < k.fin || i === est.length - 1) {
+                if (k.tipo === "trazo") v = enRenglones(k.lista, limitar((f - k.ini) / (k.fin - k.ini), 0, 1) * k.total, k.fy);
+                else v = { x: k.P.x, y: k.P.y };
+                if (k.tipo === "fin") e.op = 1 - limitar((f - k.ini) / 40, 0, 1); /* el cursor se desvanece y queda el cursor de texto de EMPIEZA */
+                break;
+              }
+              anterior = k.B;
+              fAnt = k.fin;
+            }
+            e.x = v.x;
+            e.y = v.y;
+            if (v.op !== undefined) e.op *= v.op;
+            return e;
+          }
+
+          /* Aplica los efectos de cada estación según el scroll; si el usuario vuelve a subir, se pueden repetir */
+          function efectos(f) {
+            m.est.forEach(function (k) {
+              if (k.tipo === "trazo") {
+                const t = Math.round(limitar((f - k.ini) / (k.fin - k.ini), 0, 1) * k.total);
+                if (t !== k.ultimo) { k.el.style.setProperty("--trazo", t + "px"); k.ultimo = t; }
+                return;
+              }
+              const paso = f >= k.dispara;
+              if (k.tipo === "clic") {
+                if (paso && !k.hecho) { k.hecho = true; clic(); k.accion(); }
+                else if (f < k.ini - 60) k.hecho = false;
+              } else if (k.tipo === "seleccion") {
+                if (paso !== k.hecho) { k.hecho = paso; if (paso) clic(); k.sel.classList.toggle("visible", paso); if (k.estado) k.estado(paso); }
+              } else if (k.tipo === "caret") {
+                if (paso && !k.hecho) clic();
+                k.hecho = paso;
+                k.caret.classList.toggle("visible", paso);
+              } else if (k.tipo === "fin") {
+                finCaret.classList.toggle("visible", f >= k.ini);
+                darPaso(f >= k.ini);
+              }
+            });
+          }
+
+          let fObj = 0, fSuave = null, ultimo = 0, corriendo = false;
+          const rastro = fantasmas.map(function () { return { x: 0, y: 0 }; });
+          const BRILLO = [0.42, 0.26, 0.13];
+
+          function aplicar(e, dt) {
+            const x = limitar(e.x, 0, m.W - m.tam * e.s - 2);
+            const op = listo ? e.op : 0;
+            cursor.style.transform = "translate3d(" + x.toFixed(1) + "px," + e.y.toFixed(1) + "px,0) scale(" + e.s.toFixed(3) + ")";
+            cursor.style.opacity = op.toFixed(3);
+            let prev = { x: x, y: e.y }, quieto = true;
+            const kr = 1 - Math.pow(1 - 0.45, dt / 16.7);
+            rastro.forEach(function (r, i) {
+              r.x += (prev.x - r.x) * kr;
+              r.y += (prev.y - r.y) * kr;
+              const dist = Math.abs(r.x - x) + Math.abs(r.y - e.y);
+              if (dist > 0.5) quieto = false;
+              fantasmas[i].style.transform = "translate3d(" + r.x.toFixed(1) + "px," + r.y.toFixed(1) + "px,0) scale(" + e.s.toFixed(3) + ")";
+              fantasmas[i].style.opacity = (BRILLO[i] * limitar(dist / 24, 0, 1) * op).toFixed(3);
+              prev = r;
+            });
+            return quieto;
+          }
+
+          function quieto() {
+            /* Reducir movimiento: sin cursor ni animaciones, solo se muestran los estados finales */
+            raiz.classList.add("caminito-quieto");
+            tachado.style.removeProperty("--trazo");
+            marca.style.removeProperty("--trazo");
+            caretPase.classList.add("visible");
+            finCaret.classList.add("visible");
+            selCinco.classList.add("visible");
+            selEarly.classList.add("visible");
+            if (noobyRetos) { noobyRetos.classList.add("mira"); mirando = true; }
+          }
+
+          function cuadro(t) {
+            corriendo = false;
+            if (!m) return;
+            if (reduce()) { quieto(); return; }
+            raiz.classList.remove("caminito-quieto");
+            const dt = ultimo ? Math.min(250, t - ultimo) : 16.7;
+            ultimo = t;
+            if (fSuave === null) fSuave = fObj;
+            fSuave += (fObj - fSuave) * (1 - Math.pow(1 - 0.2, dt / 16.7));
+            if (Math.abs(fObj - fSuave) < 0.4) fSuave = fObj;
+            efectos(fSuave);
+            const calmo = aplicar(estado(fSuave), dt);
+            if (fSuave !== fObj || !calmo) pedir();
+            else ultimo = 0;
+          }
+          function pedir() {
+            fObj = window.scrollY + window.innerHeight * FOCO;
+            if (corriendo) return;
+            corriendo = true;
+            requestAnimationFrame(cuadro);
+          }
+
+          window.addEventListener("scroll", pedir, { passive: true });
+          let ultimoAncho = 0, ultimoAlto = 0;
+          function rehacer() { construir(); pedir(); }
+          new ResizeObserver(function () {
+            const w = document.documentElement.clientWidth, h = document.body.offsetHeight;
+            if (w === ultimoAncho && h === ultimoAlto) return;
+            ultimoAncho = w;
+            ultimoAlto = h;
+            requestAnimationFrame(rehacer);
+          }).observe(document.body);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(rehacer); });
+          reducir.addEventListener("change", function () {
+            if (!reduce()) {
+              raiz.classList.remove("caminito-quieto");
+              selCinco.classList.remove("visible");
+              selEarly.classList.remove("visible");
+              m && m.est.forEach(function (k) { k.hecho = false; });
+            }
+            fSuave = null;
+            pedir();
+          });
+        })();
+
+        /* ---------- Foto del 247: la pedimos cuando el usuario se acerca a la sección ----------
+           Es un fondo de CSS y no admite loading="lazy", así que usamos IntersectionObserver. */
+        (function () {
+          const cifra = document.querySelector(".cifra-foto");
+          if (!cifra) return;
+          if (!("IntersectionObserver" in window)) { cifra.classList.add("foto-lista"); return; }
+          const io = new IntersectionObserver(function (entradas) {
+            if (!entradas[0].isIntersecting) return;
+            cifra.classList.add("foto-lista");
+            io.disconnect();
+          }, { rootMargin: "600px 0px" });
+          io.observe(cifra);
+        })();
+
+        /* ---------- AOS: lo activamos solo si la biblioteca cargó y el usuario no pidió reducir movimiento ---------- */
+        if (window.AOS && !reducir.matches) {
+          raiz.classList.add("aos-on");
+          window.AOS.init({ duration: 800, easing: "ease-out-cubic", once: true, offset: 48 });
+        }
+      })();
+    </script>
+  </body>
+</html>
