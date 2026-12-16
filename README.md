@@ -42,14 +42,12 @@ img/
 ├── deco/
 └── og/
 README.md
-.gitignore
 ```
 
 - `index.html`: estructura, contenido e interacciones mediante JavaScript.
 - `interact.css`: estilos, animaciones y adaptación a diferentes pantallas.
 - `img/`: fotografías, logotipos, ilustraciones, elementos decorativos e imagen para compartir el sitio.
 - `README.md`: documentación del proyecto.
-- `.gitignore`: archivos excluidos del repositorio.
 
 ## Funcionalidades
 
